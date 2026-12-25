@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recetario de la casa</title>
-<meta name="claude:search" content="Recetario de cocina venezolana con pestañas, empezando por el pan de jamón. Se escribe cuántos panes se quieren y todos los ingredientes y pasos se recalculan. Incluye preparación paso a paso con casillas, cronograma, secretos para masa suave, corteza dorada y sabor venezolano, y una comparación de recetas. Es un libro de recetas interactivo con calculadora de porciones.">
+<meta name="claude:search" content="Recetario de cocina venezolana con pestañas: pan de jamón y hallacas. En cada receta se escribe cuántos panes o cuántas hallacas se quieren y los ingredientes, los pasos y el cronograma se recalculan. Incluye secretos, comparación de recetas, fuentes y botón para imprimir. Es un libro de recetas interactivo con calculadora de porciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 <body>
 <style>
 .band{background:var(--wine);color:#fff}
-.band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:14px;padding-bottom:0}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:14px}
 .brand{font-family:Fraunces,serif;font-size:22px;font-weight:700;padding:6px 0}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .tabs button{background:transparent;color:#f4dcc0;border:0;border-radius:10px 10px 0 0;padding:12px 18px;min-height:44px;cursor:pointer;font-weight:600}
@@ -34,9 +34,9 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 .hero p.sub{color:#f2dcc4;margin:8px 0 18px;max-width:52ch}
 .calc{background:#fff;color:#2a1d17;border-radius:16px;padding:18px;display:grid;gap:14px}
 .calc label{font-weight:700;font-size:15px}
-.step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.step button{width:48px;height:48px;border-radius:12px;border:2px solid var(--wine);background:#fff;color:var(--wine);font-size:26px;font-weight:700;cursor:pointer}
-.step input{width:84px;height:48px;text-align:center;font-size:24px;font-weight:700;border:2px solid #d9c3a3;border-radius:12px;color:#2a1d17;background:#fff}
+.stp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stp button{width:48px;height:48px;border-radius:12px;border:2px solid #6b1e2b;background:#fff;color:#6b1e2b;font-size:26px;font-weight:700;cursor:pointer}
+.stp input{width:90px;height:48px;text-align:center;font-size:24px;font-weight:700;border:2px solid #d9c3a3;border-radius:12px;color:#2a1d17;background:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1px solid #d9c3a3;background:#faf4ec;color:#6b1e2b;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -45,54 +45,12 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 .figs span{font-size:13px;color:#6b5a4e}
 .warn{font-size:15px;color:#7a3a10;background:#fff1de;border-radius:10px;padding:8px 12px;margin:0}
 .warn:empty{display:none}
-.loaf{width:100%;height:auto;display:block}
 .pr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pr button{background:#6b1e2b;color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer}
 .pr small{color:#6b5a4e;font-size:14px;flex:1 1 220px}
+.loaf{width:100%;height:auto;display:block}
 .ptitle{display:none}
-@media print{
- @page{size:A4;margin:14mm}
- :root{color-scheme:light}body{background:#fff;color:#000;font-size:11.5pt}
- .band,.art,.calc,.jump,#secretos,#comparacion,#fuentes,footer,.steps label,.tl-key{display:none!important}
- .hero{background:#fff;color:#000;padding:0}.hero h1{color:#000;font-size:26pt}.hero p.sub{color:#333}
- .ptitle{display:block;font-weight:700;font-size:14pt;margin:4px 0 10px}
- .sec{padding:12px 0 0}.card,.steps li{background:#fff;border:1px solid #ccc;break-inside:avoid}
- .ing{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{padding:4px 0}
- .steps li{padding:8px 10px}.phase{margin:14px 0 6px;break-after:avoid}
- .tl i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.art{order:-1}}
-</style>
-<header class="band"><div class="wrap"><div class="brand">Recetario de la casa</div><nav class="tabs" id="tabs" role="tablist"></nav></div></header>
-
-<main id="pan-de-jamon" class="tabpanel">
-<section class="hero"><div class="wrap">
-<div>
-<h1>Pan de jamón</h1>
-<p class="ptitle" id="ptitle"></p>
-<p class="sub">Receta unificada: lo mejor de las tres versiones de la familia y de las recetas venezolanas de referencia. Masa semidulce y esponjosa, corteza dorada y relleno generoso.</p>
-<div class="calc">
-<label for="panes">¿Cuántos panes va a hacer?</label>
-<div class="step"><button id="menos" aria-label="Un pan menos">−</button><input id="panes" type="number" inputmode="numeric" min="1" max="30" value="4"><button id="mas" aria-label="Un pan más">+</button>
-<div class="chips"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="6">6</button><button data-n="10">10</button></div></div>
-<div class="figs"><div><b id="f-harina"></b><span>harina en total</span></div><div><b id="f-masa"></b><span>masa por pan</span></div><div><b id="f-pan"></b><span>cada pan crudo, aprox.</span></div><div><b id="f-band"></b><span>bandejas de horno</span></div></div>
-<p class="warn" id="aviso"></p>
-<div class="pr"><button id="imprimir">Imprimir receta para <span id="pr-n">4</span> panes</button><small id="pr-nota">Imprime la lista de ingredientes, la preparación y el cronograma con las cantidades de arriba.</small></div>
-</div>
-</div>
-<div class="art">
-<svg class="loaf" viewBox="0 0 650 300" role="img" aria-label="Ilustración de un pan de jamón entero con una rebanada cortada">
-<defs><linearGradient id="pj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A35C"/><stop offset=".55" stop-color="#B06B2A"/><stop offset="1" stop-color="#7E4518"/></linearGradient></defs>
-<ellipse cx="320" cy="270" rx="270" ry="14" fill="#2A1D17" opacity=".12"/>
-<path d="M80 190 C72 110 126 86 200 84 L470 84 C536 86 566 120 562 190 C558 238 538 262 470 264 L176 264 C110 262 84 240 80 190 Z" fill="url(#pj)"/>
-<path d="M126 118 C180 98 280 98 470 100 C508 102 526 110 536 124" fill="none" stroke="#F1C98A" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-<circle cx="140" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="174" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="208" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="242" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="276" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="310" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="344" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="378" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="412" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="446" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="480" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="157" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="191" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="225" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="259" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="293" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="327" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="361" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="395" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="429" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="463" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="497" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="140" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="174" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="208" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="242" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="276" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="310" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="344" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="378" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="412" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="446" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="480" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/>
-<g><ellipse cx="562" cy="174" rx="37.8" ry="90" fill="#9C5A22"/><ellipse cx="562" cy="174" rx="34" ry="81" fill="#F3E0B8"/><path d="M558.5 177.7 L558.2 176.8 L557.9 175.8 L557.7 174.6 L557.5 173.2 L557.4 171.8 L557.4 170.4 L557.5 168.9 L557.6 167.4 L557.9 165.8 L558.2 164.4 L558.6 163 L559.2 161.7 L559.7 160.6 L560.4 159.6 L561.2 158.9 L562 158.3 L562.8 158 L563.7 158 L564.5 158.2 L565.4 158.7 L566.3 159.5 L567.1 160.6 L567.9 161.9 L568.7 163.5 L569.3 165.4 L569.9 167.5 L570.3 169.8 L570.6 172.2 L570.8 174.8 L570.9 177.5 L570.8 180.2 L570.6 182.9 L570.2 185.6 L569.7 188.2 L569 190.6 L568.2 192.9 L567.2 194.9 L566.2 196.7 L565 198.2 L563.7 199.3 L562.4 200 L561.1 200.3 L559.7 200.3 L558.2 199.8 L556.9 198.8 L555.5 197.5 L554.2 195.7 L553 193.5 L551.9 190.9 L551 188 L550.2 184.8 L549.5 181.3 L549.1 177.6 L548.8 173.8 L548.7 169.8 L548.9 165.8 L549.3 161.9 L549.8 158 L550.6 154.3 L551.6 150.8 L552.8 147.6 L554.2 144.7 L555.7 142.3 L557.3 140.2 L559.1 138.7 L560.9 137.7 L562.8 137.3 L564.8 137.4 L566.7 138.1 L568.6 139.4 L570.5 141.2 L572.2 143.7 L573.8 146.6 L575.3 150.1 L576.6 154 L577.7 158.3 L578.6 163 L579.2 167.9 L579.5 173 L579.6 178.2 L579.4 183.5 L579 188.7 L578.2 193.8 L577.2 198.7 L575.9 203.3 L574.4 207.5 L572.7 211.2 L570.7 214.5 L568.6 217.1 L566.4 219.1 L564 220.5 L561.6 221.1 L559.1 221.1 L556.6 220.2 L554.2 218.7 L551.8 216.4 L549.6 213.3 L547.5 209.7 L545.6 205.4 L544 200.5 L542.6 195.1 L541.4 189.4 L540.6 183.2 L540.1 176.9 L540 170.4 L540.2 163.8 L540.7 157.3 L541.6 151 L542.8 144.9 L544.3 139.2 L546.2 133.9 L548.3 129.2 L550.6 125.2 L553.2 121.8 L555.9 119.2 L558.8 117.4 L561.8 116.5 L564.8 116.5 L567.8 117.3 L570.8 119.1 L573.7 121.8 L576.4 125.3 L578.9 129.6 L581.3 134.7 L583.3 140.4 L585 146.8 L586.5 153.7 L587.5 161 L588.1 168.6 L588.4 176.4 L588.2 184.2 L587.7 192 L586.7 199.6 L585.3 206.9 L583.6 213.8 L581.4 220.2 L579 225.9 L576.2 230.9 L573.2 235 L570 238.3 L566.6 240.5 L563.1 241.8 L559.6 242 L556 241.2 L552.5 239.3 L549.1 236.4 L545.9 232.4 L542.8 227.5 L540.1 221.7 L537.6 215.1 L535.5 207.8 L533.8 199.8 L532.5 191.4 L531.6 182.6 L531.2 173.5 L531.3 164.4 L531.9 155.3 L532.9 146.4 L534.4 137.8 L536.4 129.7" fill="none" stroke="#E0918A" stroke-width="8.5" stroke-linecap="round"/><path d="M558.2 174.7 L558 173.6 L557.9 172.3 L557.9 171 L557.9 169.6 L558 168.2 L558.2 166.9 L558.5 165.5 L558.8 164.2 L559.3 163 L559.8 161.9 L560.4 160.9 L561.1 160.2 L561.8 159.6 L562.6 159.2 L563.4 159.1 L564.2 159.2 L565 159.6 L565.9 160.3 L566.7 161.2 L567.4 162.4 L568.1 163.9 L568.8 165.6 L569.3 167.5 L569.8 169.6 L570.1 171.9 L570.3 174.3 L570.4 176.8 L570.4 179.4 L570.2 182 L569.9 184.5 L569.4 187 L568.8 189.4 L568 191.6 L567.2 193.6 L566.2 195.3 L565.1 196.8 L563.9 197.9 L562.6 198.7 L561.3 199.1 L560 199.2 L558.7 198.8 L557.3 198 L556 196.8 L554.8 195.1 L553.6 193.1 L552.5 190.7 L551.6 188 L550.8 185 L550.1 181.7 L549.6 178.2 L549.3 174.5 L549.2 170.7 L549.3 166.8 L549.6 163 L550.2 159.2 L550.9 155.6 L551.8 152.2 L552.9 149 L554.2 146.2 L555.6 143.7 L557.2 141.7 L558.8 140.1 L560.6 139 L562.5 138.5 L564.3 138.5 L566.2 139 L568.1 140.2 L569.9 141.9 L571.6 144.1 L573.2 146.9 L574.7 150.1 L576 153.9 L577.1 158 L577.9 162.4 L578.6 167.2 L579 172.1 L579.1 177.2 L579 182.3 L578.6 187.4 L577.9 192.4 L577 197.2 L575.8 201.7 L574.4 205.9 L572.7 209.6 L570.9 212.9 L568.9 215.6 L566.7 217.7 L564.4 219.1 L562 219.9 L559.6 220 L557.2 219.3 L554.8 217.9 L552.5 215.8 L550.3 213 L548.2 209.6 L546.3 205.5 L544.7 200.8 L543.2 195.7 L542.1 190.1 L541.2 184.2 L540.7 178 L540.5 171.6 L540.6 165.2 L541.1 158.9 L541.8 152.6 L543 146.6 L544.4 140.9 L546.1 135.7 L548.2 131 L550.4 126.9 L552.9 123.4 L555.5 120.7 L558.3 118.8 L561.2 117.8 L564.2 117.6 L567.2 118.2 L570.1 119.8 L572.9 122.2 L575.6 125.5 L578.2 129.6 L580.5 134.5 L582.5 140 L584.3 146.1 L585.8 152.8 L586.8 159.9 L587.6 167.3 L587.9 174.9 L587.8 182.6 L587.3 190.3 L586.5 197.8 L585.2 205 L583.5 211.9 L581.5 218.2 L579.2 224 L576.5 229 L573.6 233.3 L570.5 236.6 L567.2 239.1 L563.8 240.5 L560.3 240.9 L556.8 240.3 L553.3 238.6 L549.9 236 L546.7 232.3 L543.7 227.6 L540.9 222.1 L538.4 215.7 L536.3 208.6 L534.5 200.9 L533.2 192.7 L532.2 184.1 L531.8 175.2 L531.8 166.2 L532.2 157.3 L533.2 148.4 L534.6 139.9 L536.4 131.9 L538.7 124.3 L541.3 117.5 L544.3 111.5" fill="none" stroke="#A3473A" stroke-width="2.7" stroke-linecap="round"/><circle cx="558.8" cy="160.3" r="5.3" fill="#7F8C3C"/><circle cx="558.8" cy="160.3" r="2.1" fill="#C23B2A"/><ellipse cx="560.8" cy="157.5" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(159 560.8 157.5)"/><circle cx="565.7" cy="157.2" r="5.3" fill="#7F8C3C"/><circle cx="565.7" cy="157.2" r="2.1" fill="#C23B2A"/><ellipse cx="568.2" cy="160.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(65 568.2 160.3)"/><circle cx="571.3" cy="172" r="5.3" fill="#7F8C3C"/><circle cx="571.3" cy="172" r="2.1" fill="#C23B2A"/><ellipse cx="571.5" cy="179.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(91 571.5 179.7)"/><circle cx="568.6" cy="194.2" r="5.3" fill="#7F8C3C"/><circle cx="568.6" cy="194.2" r="2.1" fill="#C23B2A"/><ellipse cx="565.7" cy="199.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(176 565.7 199.3)"/><circle cx="558" cy="201.3" r="5.3" fill="#7F8C3C"/><circle cx="558" cy="201.3" r="2.1" fill="#C23B2A"/><ellipse cx="554.2" cy="197.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(166 554.2 197.7)"/><circle cx="548.9" cy="181.8" r="5.3" fill="#7F8C3C"/><circle cx="548.9" cy="181.8" r="2.1" fill="#C23B2A"/><ellipse cx="548" cy="171.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(135 548 171.1)"/><circle cx="551.1" cy="149.7" r="5.3" fill="#7F8C3C"/><circle cx="551.1" cy="149.7" r="2.1" fill="#C23B2A"/><ellipse cx="554.8" cy="141.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(7 554.8 141.6)"/><circle cx="564.9" cy="135.7" r="5.3" fill="#7F8C3C"/><circle cx="564.9" cy="135.7" r="2.1" fill="#C23B2A"/><ellipse cx="570.2" cy="139.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(119 570.2 139.1)"/><circle cx="578.3" cy="157.6" r="5.3" fill="#7F8C3C"/><circle cx="578.3" cy="157.6" r="2.1" fill="#C23B2A"/><ellipse cx="580.1" cy="171.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(63 580.1 171.1)"/><circle cx="577.8" cy="199.5" r="5.3" fill="#7F8C3C"/><circle cx="577.8" cy="199.5" r="2.1" fill="#C23B2A"/><ellipse cx="573.7" cy="211.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(166 573.7 211.3)"/><circle cx="561.6" cy="222.8" r="5.3" fill="#7F8C3C"/><circle cx="561.6" cy="222.8" r="2.1" fill="#C23B2A"/><ellipse cx="554.8" cy="220.9" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(13 554.8 220.9)"/><circle cx="543.4" cy="201.5" r="5.3" fill="#7F8C3C"/><circle cx="543.4" cy="201.5" r="2.1" fill="#C23B2A"/><ellipse cx="540.2" cy="185.8" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(40 540.2 185.8)"/><circle cx="540.9" cy="150.4" r="5.3" fill="#7F8C3C"/><circle cx="540.9" cy="150.4" r="2.1" fill="#C23B2A"/><ellipse cx="545" cy="134.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(28 545 134.6)"/><circle cx="558.7" cy="115.8" r="5.3" fill="#7F8C3C"/><circle cx="558.7" cy="115.8" r="2.1" fill="#C23B2A"/><ellipse cx="566.9" cy="115.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(95 566.9 115.3)"/><circle cx="581.8" cy="133.5" r="5.3" fill="#7F8C3C"/><circle cx="581.8" cy="133.5" r="2.1" fill="#C23B2A"/><ellipse cx="586.6" cy="150.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(120 586.6 150.6)"/><circle cx="588.4" cy="192.3" r="5.3" fill="#7F8C3C"/><circle cx="588.4" cy="192.3" r="2.1" fill="#C23B2A"/><ellipse cx="584.8" cy="212.4" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(63 584.8 212.4)"/><circle cx="570.3" cy="239.8" r="5.3" fill="#7F8C3C"/><circle cx="570.3" cy="239.8" r="2.1" fill="#C23B2A"/><ellipse cx="560.8" cy="243.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(97 560.8 243.7)"/><circle cx="542.4" cy="228.9" r="5.3" fill="#7F8C3C"/><circle cx="542.4" cy="228.9" r="2.1" fill="#C23B2A"/><ellipse cx="535.6" cy="211.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(139 535.6 211.3)"/><circle cx="530.6" cy="164.4" r="5.3" fill="#7F8C3C"/><circle cx="530.6" cy="164.4" r="2.1" fill="#C23B2A"/></g>
-<g transform="rotate(-8 560 232)"><ellipse cx="560" cy="232" rx="64" ry="64" fill="#9C5A22"/><ellipse cx="560" cy="232" rx="57.6" ry="57.6" fill="#F3E0B8"/><path d="M554.1 234.7 L553.6 234 L553.1 233.2 L552.7 232.4 L552.4 231.5 L552.2 230.5 L552.2 229.4 L552.3 228.4 L552.6 227.3 L553 226.2 L553.6 225.2 L554.3 224.2 L555.2 223.3 L556.2 222.5 L557.3 221.8 L558.6 221.2 L559.9 220.9 L561.3 220.6 L562.8 220.6 L564.3 220.8 L565.8 221.1 L567.3 221.7 L568.7 222.5 L570 223.4 L571.3 224.6 L572.4 225.9 L573.3 227.4 L574.1 229 L574.6 230.7 L575 232.6 L575.1 234.5 L574.9 236.4 L574.5 238.4 L573.9 240.3 L573 242.1 L571.8 243.8 L570.5 245.4 L568.9 246.9 L567.1 248.1 L565.1 249.2 L563 250 L560.7 250.5 L558.4 250.7 L556 250.7 L553.6 250.3 L551.3 249.7 L549 248.7 L546.8 247.4 L544.8 245.9 L543 244 L541.3 242 L540 239.7 L538.9 237.2 L538.1 234.6 L537.7 231.8 L537.6 229 L537.8 226.2 L538.4 223.4 L539.4 220.6 L540.8 218 L542.4 215.5 L544.4 213.2 L546.7 211.2 L549.3 209.4 L552.1 208 L555 206.9 L558.2 206.2 L561.4 205.9 L564.7 206 L568 206.5 L571.2 207.4 L574.3 208.7 L577.3 210.4 L580 212.5 L582.5 215 L584.7 217.8 L586.6 220.9 L588 224.2 L589.1 227.7 L589.7 231.3 L589.8 235 L589.5 238.8 L588.7 242.5 L587.5 246.1 L585.8 249.6 L583.6 252.8 L581 255.8 L578.1 258.5 L574.8 260.8 L571.2 262.7 L567.4 264.1 L563.4 265.1 L559.2 265.5 L555 265.5 L550.9 264.9 L546.7 263.8 L542.7 262.1 L539 260 L535.4 257.4 L532.3 254.3 L529.5 250.8 L527.1 247 L525.2 242.9 L523.8 238.6 L523 234 L522.7 229.4 L523 224.8 L523.9 220.1 L525.4 215.6 L527.5 211.3 L530.1 207.2 L533.2 203.5 L536.7 200.2 L540.7 197.3 L545.1 194.9 L549.7 193 L554.6 191.8 L559.6 191.1 L564.8 191.1 L569.9 191.7 L574.9 193 L579.8 194.9 L584.4 197.3 L588.7 200.4 L592.6 204 L596.1 208.1 L599 212.7 L601.4 217.6 L603.2 222.8 L604.3 228.2 L604.7 233.7 L604.4 239.3 L603.5 244.8 L601.8 250.2 L599.5 255.4 L596.5 260.3 L592.9 264.8 L588.8 268.9 L584.1 272.4 L579 275.4 L573.6 277.7 L567.9 279.3 L561.9 280.2 L555.9 280.4 L549.9 279.8 L543.9 278.4 L538.2 276.4 L532.7 273.6 L527.5 270.1 L522.8 265.9 L518.7 261.2 L515.1 256 L512.2 250.4 L510 244.4 L508.6 238.1 L507.9 231.7 L508.1 225.2 L509 218.7 L510.8 212.4 L513.3 206.3 L516.7 200.5" fill="none" stroke="#E0918A" stroke-width="6.1" stroke-linecap="round"/><path d="M553.6 232.5 L553.3 231.7 L553.1 230.8 L553 229.9 L553.1 228.9 L553.2 227.9 L553.6 226.9 L554 225.9 L554.7 225 L555.4 224.2 L556.3 223.4 L557.3 222.7 L558.5 222.2 L559.7 221.7 L561 221.5 L562.3 221.4 L563.7 221.5 L565.1 221.8 L566.5 222.3 L567.9 222.9 L569.2 223.8 L570.4 224.8 L571.4 226 L572.4 227.4 L573.1 228.9 L573.7 230.5 L574.1 232.2 L574.2 234 L574.2 235.8 L573.9 237.7 L573.3 239.5 L572.5 241.3 L571.5 242.9 L570.2 244.5 L568.7 245.9 L567.1 247.2 L565.2 248.2 L563.2 249 L561.1 249.6 L558.9 249.9 L556.6 249.9 L554.3 249.6 L552.1 249 L549.9 248.2 L547.7 247 L545.8 245.6 L543.9 243.9 L542.3 242 L541 239.8 L539.9 237.5 L539 235 L538.5 232.3 L538.4 229.6 L538.6 226.9 L539.1 224.2 L539.9 221.5 L541.2 218.9 L542.7 216.5 L544.6 214.3 L546.7 212.2 L549.2 210.5 L551.8 209 L554.7 207.9 L557.7 207.1 L560.8 206.7 L564 206.7 L567.1 207.1 L570.3 207.9 L573.3 209.1 L576.3 210.7 L579 212.7 L581.4 215 L583.6 217.7 L585.5 220.6 L587 223.8 L588.1 227.1 L588.8 230.6 L589 234.2 L588.8 237.9 L588.1 241.5 L587 245.1 L585.4 248.5 L583.4 251.7 L581 254.7 L578.2 257.3 L575 259.6 L571.6 261.6 L567.9 263.1 L564 264.1 L560 264.6 L555.9 264.7 L551.8 264.2 L547.8 263.2 L543.9 261.7 L540.1 259.7 L536.6 257.3 L533.5 254.4 L530.6 251.1 L528.2 247.4 L526.3 243.4 L524.8 239.2 L523.9 234.8 L523.6 230.3 L523.8 225.8 L524.5 221.2 L525.9 216.8 L527.8 212.5 L530.2 208.5 L533.1 204.8 L536.6 201.4 L540.4 198.5 L544.6 196 L549.1 194.1 L553.8 192.8 L558.7 192 L563.7 191.9 L568.7 192.3 L573.7 193.5 L578.5 195.2 L583.1 197.5 L587.4 200.4 L591.3 203.9 L594.8 207.8 L597.8 212.2 L600.2 216.9 L602.1 222 L603.3 227.2 L603.8 232.6 L603.7 238.1 L602.9 243.6 L601.4 248.9 L599.2 254.1 L596.4 258.9 L593 263.5 L589.1 267.5 L584.6 271.1 L579.7 274.1 L574.4 276.5 L568.8 278.3 L563 279.3 L557.1 279.6 L551.2 279.1 L545.3 278 L539.6 276.1 L534.1 273.4 L529 270.1 L524.3 266.2 L520.1 261.7 L516.4 256.6 L513.5 251.1 L511.2 245.3 L509.6 239.2 L508.8 232.9 L508.8 226.5 L509.6 220.1 L511.2 213.8 L513.5 207.8 L516.7 202 L520.5 196.7 L525 191.8 L530.1 187.6" fill="none" stroke="#A3473A" stroke-width="1.9" stroke-linecap="round"/><circle cx="554.6" cy="222.3" r="3.8" fill="#7F8C3C"/><circle cx="554.6" cy="222.3" r="1.5" fill="#C23B2A"/><ellipse cx="557.9" cy="220.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(58 557.9 220.3)"/><circle cx="566.3" cy="220.1" r="3.8" fill="#7F8C3C"/><circle cx="566.3" cy="220.1" r="1.5" fill="#C23B2A"/><ellipse cx="570.4" cy="222.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(94 570.4 222.2)"/><circle cx="575.8" cy="230.6" r="3.8" fill="#7F8C3C"/><circle cx="575.8" cy="230.6" r="1.5" fill="#C23B2A"/><ellipse cx="576.1" cy="236" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(96 576.1 236)"/><circle cx="571.2" cy="246.4" r="3.8" fill="#7F8C3C"/><circle cx="571.2" cy="246.4" r="1.5" fill="#C23B2A"/><ellipse cx="566.2" cy="250" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(32 566.2 250)"/><circle cx="553.3" cy="251.4" r="3.8" fill="#7F8C3C"/><circle cx="553.3" cy="251.4" r="1.5" fill="#C23B2A"/><ellipse cx="546.8" cy="248.8" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(49 546.8 248.8)"/><circle cx="537.8" cy="237.5" r="3.8" fill="#7F8C3C"/><circle cx="537.8" cy="237.5" r="1.5" fill="#C23B2A"/><ellipse cx="536.4" cy="229.9" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(180 536.4 229.9)"/><circle cx="541.5" cy="214.7" r="3.8" fill="#7F8C3C"/><circle cx="541.5" cy="214.7" r="1.5" fill="#C23B2A"/><ellipse cx="547.8" cy="209" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(11 547.8 209)"/><circle cx="564.8" cy="204.8" r="3.8" fill="#7F8C3C"/><circle cx="564.8" cy="204.8" r="1.5" fill="#C23B2A"/><ellipse cx="573.8" cy="207.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(21 573.8 207.2)"/><circle cx="587.6" cy="220.3" r="3.8" fill="#7F8C3C"/><circle cx="587.6" cy="220.3" r="1.5" fill="#C23B2A"/><ellipse cx="590.7" cy="229.9" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(35 590.7 229.9)"/><circle cx="586.8" cy="250.2" r="3.8" fill="#7F8C3C"/><circle cx="586.8" cy="250.2" r="1.5" fill="#C23B2A"/><ellipse cx="579.9" cy="258.5" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(63 579.9 258.5)"/><circle cx="559.3" cy="266.7" r="3.8" fill="#7F8C3C"/><circle cx="559.3" cy="266.7" r="1.5" fill="#C23B2A"/><ellipse cx="547.8" cy="265.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(129 547.8 265.3)"/><circle cx="528.5" cy="251.5" r="3.8" fill="#7F8C3C"/><circle cx="528.5" cy="251.5" r="1.5" fill="#C23B2A"/><ellipse cx="523.1" cy="240.4" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(53 523.1 240.4)"/><circle cx="524.3" cy="215.2" r="3.8" fill="#7F8C3C"/><circle cx="524.3" cy="215.2" r="1.5" fill="#C23B2A"/><ellipse cx="531.2" cy="204" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(102 531.2 204)"/><circle cx="554.4" cy="190.6" r="3.8" fill="#7F8C3C"/><circle cx="554.4" cy="190.6" r="1.5" fill="#C23B2A"/><ellipse cx="568.3" cy="190.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(164 568.3 190.2)"/><circle cx="593.4" cy="203.2" r="3.8" fill="#7F8C3C"/><circle cx="593.4" cy="203.2" r="1.5" fill="#C23B2A"/><ellipse cx="601.7" cy="215.4" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(7 601.7 215.4)"/><circle cx="604.6" cy="245" r="3.8" fill="#7F8C3C"/><circle cx="604.6" cy="245" r="1.5" fill="#C23B2A"/><ellipse cx="598.6" cy="259.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(117 598.6 259.3)"/><circle cx="574" cy="278.8" r="3.8" fill="#7F8C3C"/><circle cx="574" cy="278.8" r="1.5" fill="#C23B2A"/><ellipse cx="558" cy="281.6" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(124 558 281.6)"/><circle cx="526.9" cy="271" r="3.8" fill="#7F8C3C"/><circle cx="526.9" cy="271" r="1.5" fill="#C23B2A"/><ellipse cx="515.3" cy="258.5" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(116 515.3 258.5)"/><circle cx="506.9" cy="225.1" r="3.8" fill="#7F8C3C"/><circle cx="506.9" cy="225.1" r="1.5" fill="#C23B2A"/></g>
-</svg></div>
-</div></section>
-
-<style>
 .jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .jump .wrap{display:flex;gap:6px;white-space:nowrap}
 .jump a{flex:none;color:var(--wine2);text-decoration:none;font-weight:600;padding:12px 10px}
@@ -109,16 +67,6 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 .row .n{flex:1}.row .n small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
 .row .q{font-weight:700;white-space:nowrap;text-align:right}
 .row:has(input:checked) .n,.row:has(input:checked) .q{text-decoration:line-through;opacity:.55}
-</style>
-<nav class="jump" aria-label="Secciones"><div class="wrap scroll"><a href="#ingredientes">Ingredientes</a><a href="#preparacion">Preparación</a><a href="#cronograma">Cronograma</a><a href="#secretos">Secretos</a><a href="#comparacion">Comparación</a><a href="#fuentes">Fuentes</a></div></nav>
-
-<section class="sec" id="ingredientes"><div class="wrap">
-<h2>Ingredientes</h2>
-<p class="lead" id="ing-lead"></p>
-<div class="ing" id="ing"></div>
-</div></section>
-
-<style>
 .phase{margin:30px 0 8px;font-size:24px;color:var(--wine2)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;background:var(--soft);border-radius:14px;padding:14px 16px}
@@ -129,16 +77,9 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 .steps label{grid-column:2;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:6px;cursor:pointer}
 .steps label input{width:20px;height:20px;accent-color:var(--wine)}
 .steps li:has(label input:checked){opacity:.55}
-</style>
-<section class="sec" id="preparacion"><div class="wrap">
-<h2>Preparación</h2>
-<p class="lead">Las cantidades de cada paso cambian con el número de panes. En el armado se indica lo que lleva cada pan.</p>
-<div id="pasos"></div>
-</div></section>
-
-<style>
 .tl{display:grid;gap:8px}
-.tl div{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px}
+.tl h4{margin:12px 0 2px;font-size:16px;color:var(--wine2)}
+.tl div{display:grid;grid-template-columns:minmax(110px,210px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px}
 .tl i{display:block;height:22px;border-radius:6px;background:var(--gold)}
 .tl .w i{background:var(--olive)}
 .tl em{font-style:normal;color:var(--mut);text-align:right}
@@ -146,21 +87,61 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 .tl-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--gold)}
 .tl-key span.w::before{background:var(--olive)}
 @media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr) 80px}.tl i{grid-column:1/-1;grid-row:2}}
-</style>
-<section class="sec" id="cronograma"><div class="wrap">
-<h2>Cronograma del día</h2>
-<p class="lead" id="tl-lead"></p>
-<div class="tl" id="tl"></div>
-<div class="tl-key"><span>trabajo suyo</span><span class="w">espera (masa o horno trabajando)</span></div>
-</div></section>
-<style>
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .tips .card{padding:20px}
 .tips ul{margin:0;padding-left:20px}.tips li{margin:0 0 9px}
 .tips .card:nth-child(2) h3{color:#a35d12}.tips .card:nth-child(3) h3{color:var(--olive)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}
+td.u{background:light-dark(#fbefe0,#2e2219);font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.src{columns:2 300px;padding-left:20px;margin:0}.src li{margin-bottom:8px;break-inside:avoid}
+.src a{color:var(--wine2)}
+footer{margin-top:44px;padding:22px 0;background:var(--wine);color:#f2dcc4;font-size:14px}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root{color-scheme:light}body{background:#fff;color:#000;font-size:11.5pt}
+ .band,.art,.calc,.jump,.s-tips,.s-comp,.s-src,footer,.steps label,.tl-key{display:none!important}
+ .hero{background:#fff;color:#000;padding:0}.hero h1{color:#000;font-size:26pt}.hero p.sub{color:#333}
+ .ptitle{display:block;font-weight:700;font-size:14pt;margin:4px 0 10px}
+ .sec{padding:12px 0 0}.card,.steps li{background:#fff;border:1px solid #ccc;break-inside:avoid}
+ .ing{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{padding:4px 0}
+ .steps li{padding:8px 10px}.phase{margin:14px 0 6px;break-after:avoid}
+ .tl i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style>
-<section class="sec" id="secretos"><div class="wrap">
-<h2>Secretos</h2>
+<header class="band"><div class="wrap"><div class="brand">Recetario de la casa</div><nav class="tabs" id="tabs" role="tablist"></nav></div></header>
+<main id="pan-de-jamon" class="tabpanel" data-p="pj">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Pan de jamón</h1>
+<p class="ptitle" id="pj-ptitle"></p>
+<p class="sub">Receta unificada: lo mejor de las tres versiones de la familia y de las recetas venezolanas de referencia. Masa semidulce y esponjosa, corteza dorada y relleno generoso.</p>
+<div class="calc">
+<label for="pj-n">¿Cuántos panes va a hacer?</label>
+<div class="stp"><button class="menos" aria-label="Uno menos">−</button><input id="pj-n" type="number" inputmode="numeric" min="1" max="30" value="4"><button class="mas" aria-label="Uno más">+</button>
+<div class="chips"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="6">6</button><button data-n="10">10</button></div></div>
+<div class="figs" id="pj-figs"></div>
+<p class="warn" id="pj-aviso"></p>
+<div class="pr"><button class="imprimir" id="pj-print">Imprimir receta</button><small id="pj-prnota">Imprime los ingredientes, la preparación y el cronograma con las cantidades de arriba.</small></div>
+</div>
+</div>
+<div class="art"><svg class="loaf" viewBox="0 0 650 300" role="img" aria-label="Ilustración de un pan de jamón entero con una rebanada cortada">
+<defs><linearGradient id="pj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A35C"/><stop offset=".55" stop-color="#B06B2A"/><stop offset="1" stop-color="#7E4518"/></linearGradient></defs>
+<ellipse cx="320" cy="270" rx="270" ry="14" fill="#2A1D17" opacity=".12"/>
+<path d="M80 190 C72 110 126 86 200 84 L470 84 C536 86 566 120 562 190 C558 238 538 262 470 264 L176 264 C110 262 84 240 80 190 Z" fill="url(#pj)"/>
+<path d="M126 118 C180 98 280 98 470 100 C508 102 526 110 536 124" fill="none" stroke="#F1C98A" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+<circle cx="140" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="174" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="208" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="242" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="276" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="310" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="344" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="378" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="412" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="446" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="480" cy="160" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="157" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="191" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="225" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="259" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="293" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="327" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="361" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="395" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="429" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="463" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="497" cy="190" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="140" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="174" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="208" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="242" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="276" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="310" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="344" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="378" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="412" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="446" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/><circle cx="480" cy="220" r="2.4" fill="#6E3A14" opacity=".75"/>
+<g><ellipse cx="562" cy="174" rx="37.8" ry="90" fill="#9C5A22"/><ellipse cx="562" cy="174" rx="34" ry="81" fill="#F3E0B8"/><path d="M558.5 177.7 L558.2 176.8 L557.9 175.8 L557.7 174.6 L557.5 173.2 L557.4 171.8 L557.4 170.4 L557.5 168.9 L557.6 167.4 L557.9 165.8 L558.2 164.4 L558.6 163 L559.2 161.7 L559.7 160.6 L560.4 159.6 L561.2 158.9 L562 158.3 L562.8 158 L563.7 158 L564.5 158.2 L565.4 158.7 L566.3 159.5 L567.1 160.6 L567.9 161.9 L568.7 163.5 L569.3 165.4 L569.9 167.5 L570.3 169.8 L570.6 172.2 L570.8 174.8 L570.9 177.5 L570.8 180.2 L570.6 182.9 L570.2 185.6 L569.7 188.2 L569 190.6 L568.2 192.9 L567.2 194.9 L566.2 196.7 L565 198.2 L563.7 199.3 L562.4 200 L561.1 200.3 L559.7 200.3 L558.2 199.8 L556.9 198.8 L555.5 197.5 L554.2 195.7 L553 193.5 L551.9 190.9 L551 188 L550.2 184.8 L549.5 181.3 L549.1 177.6 L548.8 173.8 L548.7 169.8 L548.9 165.8 L549.3 161.9 L549.8 158 L550.6 154.3 L551.6 150.8 L552.8 147.6 L554.2 144.7 L555.7 142.3 L557.3 140.2 L559.1 138.7 L560.9 137.7 L562.8 137.3 L564.8 137.4 L566.7 138.1 L568.6 139.4 L570.5 141.2 L572.2 143.7 L573.8 146.6 L575.3 150.1 L576.6 154 L577.7 158.3 L578.6 163 L579.2 167.9 L579.5 173 L579.6 178.2 L579.4 183.5 L579 188.7 L578.2 193.8 L577.2 198.7 L575.9 203.3 L574.4 207.5 L572.7 211.2 L570.7 214.5 L568.6 217.1 L566.4 219.1 L564 220.5 L561.6 221.1 L559.1 221.1 L556.6 220.2 L554.2 218.7 L551.8 216.4 L549.6 213.3 L547.5 209.7 L545.6 205.4 L544 200.5 L542.6 195.1 L541.4 189.4 L540.6 183.2 L540.1 176.9 L540 170.4 L540.2 163.8 L540.7 157.3 L541.6 151 L542.8 144.9 L544.3 139.2 L546.2 133.9 L548.3 129.2 L550.6 125.2 L553.2 121.8 L555.9 119.2 L558.8 117.4 L561.8 116.5 L564.8 116.5 L567.8 117.3 L570.8 119.1 L573.7 121.8 L576.4 125.3 L578.9 129.6 L581.3 134.7 L583.3 140.4 L585 146.8 L586.5 153.7 L587.5 161 L588.1 168.6 L588.4 176.4 L588.2 184.2 L587.7 192 L586.7 199.6 L585.3 206.9 L583.6 213.8 L581.4 220.2 L579 225.9 L576.2 230.9 L573.2 235 L570 238.3 L566.6 240.5 L563.1 241.8 L559.6 242 L556 241.2 L552.5 239.3 L549.1 236.4 L545.9 232.4 L542.8 227.5 L540.1 221.7 L537.6 215.1 L535.5 207.8 L533.8 199.8 L532.5 191.4 L531.6 182.6 L531.2 173.5 L531.3 164.4 L531.9 155.3 L532.9 146.4 L534.4 137.8 L536.4 129.7" fill="none" stroke="#E0918A" stroke-width="8.5" stroke-linecap="round"/><path d="M558.2 174.7 L558 173.6 L557.9 172.3 L557.9 171 L557.9 169.6 L558 168.2 L558.2 166.9 L558.5 165.5 L558.8 164.2 L559.3 163 L559.8 161.9 L560.4 160.9 L561.1 160.2 L561.8 159.6 L562.6 159.2 L563.4 159.1 L564.2 159.2 L565 159.6 L565.9 160.3 L566.7 161.2 L567.4 162.4 L568.1 163.9 L568.8 165.6 L569.3 167.5 L569.8 169.6 L570.1 171.9 L570.3 174.3 L570.4 176.8 L570.4 179.4 L570.2 182 L569.9 184.5 L569.4 187 L568.8 189.4 L568 191.6 L567.2 193.6 L566.2 195.3 L565.1 196.8 L563.9 197.9 L562.6 198.7 L561.3 199.1 L560 199.2 L558.7 198.8 L557.3 198 L556 196.8 L554.8 195.1 L553.6 193.1 L552.5 190.7 L551.6 188 L550.8 185 L550.1 181.7 L549.6 178.2 L549.3 174.5 L549.2 170.7 L549.3 166.8 L549.6 163 L550.2 159.2 L550.9 155.6 L551.8 152.2 L552.9 149 L554.2 146.2 L555.6 143.7 L557.2 141.7 L558.8 140.1 L560.6 139 L562.5 138.5 L564.3 138.5 L566.2 139 L568.1 140.2 L569.9 141.9 L571.6 144.1 L573.2 146.9 L574.7 150.1 L576 153.9 L577.1 158 L577.9 162.4 L578.6 167.2 L579 172.1 L579.1 177.2 L579 182.3 L578.6 187.4 L577.9 192.4 L577 197.2 L575.8 201.7 L574.4 205.9 L572.7 209.6 L570.9 212.9 L568.9 215.6 L566.7 217.7 L564.4 219.1 L562 219.9 L559.6 220 L557.2 219.3 L554.8 217.9 L552.5 215.8 L550.3 213 L548.2 209.6 L546.3 205.5 L544.7 200.8 L543.2 195.7 L542.1 190.1 L541.2 184.2 L540.7 178 L540.5 171.6 L540.6 165.2 L541.1 158.9 L541.8 152.6 L543 146.6 L544.4 140.9 L546.1 135.7 L548.2 131 L550.4 126.9 L552.9 123.4 L555.5 120.7 L558.3 118.8 L561.2 117.8 L564.2 117.6 L567.2 118.2 L570.1 119.8 L572.9 122.2 L575.6 125.5 L578.2 129.6 L580.5 134.5 L582.5 140 L584.3 146.1 L585.8 152.8 L586.8 159.9 L587.6 167.3 L587.9 174.9 L587.8 182.6 L587.3 190.3 L586.5 197.8 L585.2 205 L583.5 211.9 L581.5 218.2 L579.2 224 L576.5 229 L573.6 233.3 L570.5 236.6 L567.2 239.1 L563.8 240.5 L560.3 240.9 L556.8 240.3 L553.3 238.6 L549.9 236 L546.7 232.3 L543.7 227.6 L540.9 222.1 L538.4 215.7 L536.3 208.6 L534.5 200.9 L533.2 192.7 L532.2 184.1 L531.8 175.2 L531.8 166.2 L532.2 157.3 L533.2 148.4 L534.6 139.9 L536.4 131.9 L538.7 124.3 L541.3 117.5 L544.3 111.5" fill="none" stroke="#A3473A" stroke-width="2.7" stroke-linecap="round"/><circle cx="558.8" cy="160.3" r="5.3" fill="#7F8C3C"/><circle cx="558.8" cy="160.3" r="2.1" fill="#C23B2A"/><ellipse cx="560.8" cy="157.5" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(159 560.8 157.5)"/><circle cx="565.7" cy="157.2" r="5.3" fill="#7F8C3C"/><circle cx="565.7" cy="157.2" r="2.1" fill="#C23B2A"/><ellipse cx="568.2" cy="160.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(65 568.2 160.3)"/><circle cx="571.3" cy="172" r="5.3" fill="#7F8C3C"/><circle cx="571.3" cy="172" r="2.1" fill="#C23B2A"/><ellipse cx="571.5" cy="179.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(91 571.5 179.7)"/><circle cx="568.6" cy="194.2" r="5.3" fill="#7F8C3C"/><circle cx="568.6" cy="194.2" r="2.1" fill="#C23B2A"/><ellipse cx="565.7" cy="199.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(176 565.7 199.3)"/><circle cx="558" cy="201.3" r="5.3" fill="#7F8C3C"/><circle cx="558" cy="201.3" r="2.1" fill="#C23B2A"/><ellipse cx="554.2" cy="197.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(166 554.2 197.7)"/><circle cx="548.9" cy="181.8" r="5.3" fill="#7F8C3C"/><circle cx="548.9" cy="181.8" r="2.1" fill="#C23B2A"/><ellipse cx="548" cy="171.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(135 548 171.1)"/><circle cx="551.1" cy="149.7" r="5.3" fill="#7F8C3C"/><circle cx="551.1" cy="149.7" r="2.1" fill="#C23B2A"/><ellipse cx="554.8" cy="141.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(7 554.8 141.6)"/><circle cx="564.9" cy="135.7" r="5.3" fill="#7F8C3C"/><circle cx="564.9" cy="135.7" r="2.1" fill="#C23B2A"/><ellipse cx="570.2" cy="139.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(119 570.2 139.1)"/><circle cx="578.3" cy="157.6" r="5.3" fill="#7F8C3C"/><circle cx="578.3" cy="157.6" r="2.1" fill="#C23B2A"/><ellipse cx="580.1" cy="171.1" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(63 580.1 171.1)"/><circle cx="577.8" cy="199.5" r="5.3" fill="#7F8C3C"/><circle cx="577.8" cy="199.5" r="2.1" fill="#C23B2A"/><ellipse cx="573.7" cy="211.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(166 573.7 211.3)"/><circle cx="561.6" cy="222.8" r="5.3" fill="#7F8C3C"/><circle cx="561.6" cy="222.8" r="2.1" fill="#C23B2A"/><ellipse cx="554.8" cy="220.9" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(13 554.8 220.9)"/><circle cx="543.4" cy="201.5" r="5.3" fill="#7F8C3C"/><circle cx="543.4" cy="201.5" r="2.1" fill="#C23B2A"/><ellipse cx="540.2" cy="185.8" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(40 540.2 185.8)"/><circle cx="540.9" cy="150.4" r="5.3" fill="#7F8C3C"/><circle cx="540.9" cy="150.4" r="2.1" fill="#C23B2A"/><ellipse cx="545" cy="134.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(28 545 134.6)"/><circle cx="558.7" cy="115.8" r="5.3" fill="#7F8C3C"/><circle cx="558.7" cy="115.8" r="2.1" fill="#C23B2A"/><ellipse cx="566.9" cy="115.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(95 566.9 115.3)"/><circle cx="581.8" cy="133.5" r="5.3" fill="#7F8C3C"/><circle cx="581.8" cy="133.5" r="2.1" fill="#C23B2A"/><ellipse cx="586.6" cy="150.6" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(120 586.6 150.6)"/><circle cx="588.4" cy="192.3" r="5.3" fill="#7F8C3C"/><circle cx="588.4" cy="192.3" r="2.1" fill="#C23B2A"/><ellipse cx="584.8" cy="212.4" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(63 584.8 212.4)"/><circle cx="570.3" cy="239.8" r="5.3" fill="#7F8C3C"/><circle cx="570.3" cy="239.8" r="2.1" fill="#C23B2A"/><ellipse cx="560.8" cy="243.7" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(97 560.8 243.7)"/><circle cx="542.4" cy="228.9" r="5.3" fill="#7F8C3C"/><circle cx="542.4" cy="228.9" r="2.1" fill="#C23B2A"/><ellipse cx="535.6" cy="211.3" rx="4.1" ry="2.9" fill="#3A2117" transform="rotate(139 535.6 211.3)"/><circle cx="530.6" cy="164.4" r="5.3" fill="#7F8C3C"/><circle cx="530.6" cy="164.4" r="2.1" fill="#C23B2A"/></g>
+<g transform="rotate(-8 560 232)"><ellipse cx="560" cy="232" rx="64" ry="64" fill="#9C5A22"/><ellipse cx="560" cy="232" rx="57.6" ry="57.6" fill="#F3E0B8"/><path d="M554.1 234.7 L553.6 234 L553.1 233.2 L552.7 232.4 L552.4 231.5 L552.2 230.5 L552.2 229.4 L552.3 228.4 L552.6 227.3 L553 226.2 L553.6 225.2 L554.3 224.2 L555.2 223.3 L556.2 222.5 L557.3 221.8 L558.6 221.2 L559.9 220.9 L561.3 220.6 L562.8 220.6 L564.3 220.8 L565.8 221.1 L567.3 221.7 L568.7 222.5 L570 223.4 L571.3 224.6 L572.4 225.9 L573.3 227.4 L574.1 229 L574.6 230.7 L575 232.6 L575.1 234.5 L574.9 236.4 L574.5 238.4 L573.9 240.3 L573 242.1 L571.8 243.8 L570.5 245.4 L568.9 246.9 L567.1 248.1 L565.1 249.2 L563 250 L560.7 250.5 L558.4 250.7 L556 250.7 L553.6 250.3 L551.3 249.7 L549 248.7 L546.8 247.4 L544.8 245.9 L543 244 L541.3 242 L540 239.7 L538.9 237.2 L538.1 234.6 L537.7 231.8 L537.6 229 L537.8 226.2 L538.4 223.4 L539.4 220.6 L540.8 218 L542.4 215.5 L544.4 213.2 L546.7 211.2 L549.3 209.4 L552.1 208 L555 206.9 L558.2 206.2 L561.4 205.9 L564.7 206 L568 206.5 L571.2 207.4 L574.3 208.7 L577.3 210.4 L580 212.5 L582.5 215 L584.7 217.8 L586.6 220.9 L588 224.2 L589.1 227.7 L589.7 231.3 L589.8 235 L589.5 238.8 L588.7 242.5 L587.5 246.1 L585.8 249.6 L583.6 252.8 L581 255.8 L578.1 258.5 L574.8 260.8 L571.2 262.7 L567.4 264.1 L563.4 265.1 L559.2 265.5 L555 265.5 L550.9 264.9 L546.7 263.8 L542.7 262.1 L539 260 L535.4 257.4 L532.3 254.3 L529.5 250.8 L527.1 247 L525.2 242.9 L523.8 238.6 L523 234 L522.7 229.4 L523 224.8 L523.9 220.1 L525.4 215.6 L527.5 211.3 L530.1 207.2 L533.2 203.5 L536.7 200.2 L540.7 197.3 L545.1 194.9 L549.7 193 L554.6 191.8 L559.6 191.1 L564.8 191.1 L569.9 191.7 L574.9 193 L579.8 194.9 L584.4 197.3 L588.7 200.4 L592.6 204 L596.1 208.1 L599 212.7 L601.4 217.6 L603.2 222.8 L604.3 228.2 L604.7 233.7 L604.4 239.3 L603.5 244.8 L601.8 250.2 L599.5 255.4 L596.5 260.3 L592.9 264.8 L588.8 268.9 L584.1 272.4 L579 275.4 L573.6 277.7 L567.9 279.3 L561.9 280.2 L555.9 280.4 L549.9 279.8 L543.9 278.4 L538.2 276.4 L532.7 273.6 L527.5 270.1 L522.8 265.9 L518.7 261.2 L515.1 256 L512.2 250.4 L510 244.4 L508.6 238.1 L507.9 231.7 L508.1 225.2 L509 218.7 L510.8 212.4 L513.3 206.3 L516.7 200.5" fill="none" stroke="#E0918A" stroke-width="6.1" stroke-linecap="round"/><path d="M553.6 232.5 L553.3 231.7 L553.1 230.8 L553 229.9 L553.1 228.9 L553.2 227.9 L553.6 226.9 L554 225.9 L554.7 225 L555.4 224.2 L556.3 223.4 L557.3 222.7 L558.5 222.2 L559.7 221.7 L561 221.5 L562.3 221.4 L563.7 221.5 L565.1 221.8 L566.5 222.3 L567.9 222.9 L569.2 223.8 L570.4 224.8 L571.4 226 L572.4 227.4 L573.1 228.9 L573.7 230.5 L574.1 232.2 L574.2 234 L574.2 235.8 L573.9 237.7 L573.3 239.5 L572.5 241.3 L571.5 242.9 L570.2 244.5 L568.7 245.9 L567.1 247.2 L565.2 248.2 L563.2 249 L561.1 249.6 L558.9 249.9 L556.6 249.9 L554.3 249.6 L552.1 249 L549.9 248.2 L547.7 247 L545.8 245.6 L543.9 243.9 L542.3 242 L541 239.8 L539.9 237.5 L539 235 L538.5 232.3 L538.4 229.6 L538.6 226.9 L539.1 224.2 L539.9 221.5 L541.2 218.9 L542.7 216.5 L544.6 214.3 L546.7 212.2 L549.2 210.5 L551.8 209 L554.7 207.9 L557.7 207.1 L560.8 206.7 L564 206.7 L567.1 207.1 L570.3 207.9 L573.3 209.1 L576.3 210.7 L579 212.7 L581.4 215 L583.6 217.7 L585.5 220.6 L587 223.8 L588.1 227.1 L588.8 230.6 L589 234.2 L588.8 237.9 L588.1 241.5 L587 245.1 L585.4 248.5 L583.4 251.7 L581 254.7 L578.2 257.3 L575 259.6 L571.6 261.6 L567.9 263.1 L564 264.1 L560 264.6 L555.9 264.7 L551.8 264.2 L547.8 263.2 L543.9 261.7 L540.1 259.7 L536.6 257.3 L533.5 254.4 L530.6 251.1 L528.2 247.4 L526.3 243.4 L524.8 239.2 L523.9 234.8 L523.6 230.3 L523.8 225.8 L524.5 221.2 L525.9 216.8 L527.8 212.5 L530.2 208.5 L533.1 204.8 L536.6 201.4 L540.4 198.5 L544.6 196 L549.1 194.1 L553.8 192.8 L558.7 192 L563.7 191.9 L568.7 192.3 L573.7 193.5 L578.5 195.2 L583.1 197.5 L587.4 200.4 L591.3 203.9 L594.8 207.8 L597.8 212.2 L600.2 216.9 L602.1 222 L603.3 227.2 L603.8 232.6 L603.7 238.1 L602.9 243.6 L601.4 248.9 L599.2 254.1 L596.4 258.9 L593 263.5 L589.1 267.5 L584.6 271.1 L579.7 274.1 L574.4 276.5 L568.8 278.3 L563 279.3 L557.1 279.6 L551.2 279.1 L545.3 278 L539.6 276.1 L534.1 273.4 L529 270.1 L524.3 266.2 L520.1 261.7 L516.4 256.6 L513.5 251.1 L511.2 245.3 L509.6 239.2 L508.8 232.9 L508.8 226.5 L509.6 220.1 L511.2 213.8 L513.5 207.8 L516.7 202 L520.5 196.7 L525 191.8 L530.1 187.6" fill="none" stroke="#A3473A" stroke-width="1.9" stroke-linecap="round"/><circle cx="554.6" cy="222.3" r="3.8" fill="#7F8C3C"/><circle cx="554.6" cy="222.3" r="1.5" fill="#C23B2A"/><ellipse cx="557.9" cy="220.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(58 557.9 220.3)"/><circle cx="566.3" cy="220.1" r="3.8" fill="#7F8C3C"/><circle cx="566.3" cy="220.1" r="1.5" fill="#C23B2A"/><ellipse cx="570.4" cy="222.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(94 570.4 222.2)"/><circle cx="575.8" cy="230.6" r="3.8" fill="#7F8C3C"/><circle cx="575.8" cy="230.6" r="1.5" fill="#C23B2A"/><ellipse cx="576.1" cy="236" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(96 576.1 236)"/><circle cx="571.2" cy="246.4" r="3.8" fill="#7F8C3C"/><circle cx="571.2" cy="246.4" r="1.5" fill="#C23B2A"/><ellipse cx="566.2" cy="250" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(32 566.2 250)"/><circle cx="553.3" cy="251.4" r="3.8" fill="#7F8C3C"/><circle cx="553.3" cy="251.4" r="1.5" fill="#C23B2A"/><ellipse cx="546.8" cy="248.8" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(49 546.8 248.8)"/><circle cx="537.8" cy="237.5" r="3.8" fill="#7F8C3C"/><circle cx="537.8" cy="237.5" r="1.5" fill="#C23B2A"/><ellipse cx="536.4" cy="229.9" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(180 536.4 229.9)"/><circle cx="541.5" cy="214.7" r="3.8" fill="#7F8C3C"/><circle cx="541.5" cy="214.7" r="1.5" fill="#C23B2A"/><ellipse cx="547.8" cy="209" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(11 547.8 209)"/><circle cx="564.8" cy="204.8" r="3.8" fill="#7F8C3C"/><circle cx="564.8" cy="204.8" r="1.5" fill="#C23B2A"/><ellipse cx="573.8" cy="207.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(21 573.8 207.2)"/><circle cx="587.6" cy="220.3" r="3.8" fill="#7F8C3C"/><circle cx="587.6" cy="220.3" r="1.5" fill="#C23B2A"/><ellipse cx="590.7" cy="229.9" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(35 590.7 229.9)"/><circle cx="586.8" cy="250.2" r="3.8" fill="#7F8C3C"/><circle cx="586.8" cy="250.2" r="1.5" fill="#C23B2A"/><ellipse cx="579.9" cy="258.5" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(63 579.9 258.5)"/><circle cx="559.3" cy="266.7" r="3.8" fill="#7F8C3C"/><circle cx="559.3" cy="266.7" r="1.5" fill="#C23B2A"/><ellipse cx="547.8" cy="265.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(129 547.8 265.3)"/><circle cx="528.5" cy="251.5" r="3.8" fill="#7F8C3C"/><circle cx="528.5" cy="251.5" r="1.5" fill="#C23B2A"/><ellipse cx="523.1" cy="240.4" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(53 523.1 240.4)"/><circle cx="524.3" cy="215.2" r="3.8" fill="#7F8C3C"/><circle cx="524.3" cy="215.2" r="1.5" fill="#C23B2A"/><ellipse cx="531.2" cy="204" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(102 531.2 204)"/><circle cx="554.4" cy="190.6" r="3.8" fill="#7F8C3C"/><circle cx="554.4" cy="190.6" r="1.5" fill="#C23B2A"/><ellipse cx="568.3" cy="190.2" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(164 568.3 190.2)"/><circle cx="593.4" cy="203.2" r="3.8" fill="#7F8C3C"/><circle cx="593.4" cy="203.2" r="1.5" fill="#C23B2A"/><ellipse cx="601.7" cy="215.4" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(7 601.7 215.4)"/><circle cx="604.6" cy="245" r="3.8" fill="#7F8C3C"/><circle cx="604.6" cy="245" r="1.5" fill="#C23B2A"/><ellipse cx="598.6" cy="259.3" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(117 598.6 259.3)"/><circle cx="574" cy="278.8" r="3.8" fill="#7F8C3C"/><circle cx="574" cy="278.8" r="1.5" fill="#C23B2A"/><ellipse cx="558" cy="281.6" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(124 558 281.6)"/><circle cx="526.9" cy="271" r="3.8" fill="#7F8C3C"/><circle cx="526.9" cy="271" r="1.5" fill="#C23B2A"/><ellipse cx="515.3" cy="258.5" rx="2.9" ry="2.1" fill="#3A2117" transform="rotate(116 515.3 258.5)"/><circle cx="506.9" cy="225.1" r="3.8" fill="#7F8C3C"/><circle cx="506.9" cy="225.1" r="1.5" fill="#C23B2A"/></g>
+</svg></div>
+</div></section>
+<nav class="jump" aria-label="Secciones"><div class="wrap scroll"><a href="#pj-ing">Ingredientes</a><a href="#pj-prep">Preparación</a><a href="#pj-crono">Cronograma</a><a href="#pj-tips">Secretos</a><a href="#pj-comp">Comparación</a><a href="#pj-src">Fuentes</a></div></nav>
+<section class="sec" id="pj-ing"><div class="wrap"><h2>Ingredientes</h2><p class="lead" id="pj-inglead"></p><div class="ing" id="pj-ingbox"></div></div></section>
+<section class="sec" id="pj-prep"><div class="wrap"><h2>Preparación</h2><p class="lead">Las cantidades de cada paso cambian con el número de panes. En el armado se indica lo que lleva cada pan.</p><div id="pj-pasos"></div></div></section>
+<section class="sec" id="pj-crono"><div class="wrap"><h2>Cronograma</h2><p class="lead" id="pj-tllead"></p><div class="tl" id="pj-tl"></div><div class="tl-key"><span>trabajo suyo</span><span class="w">espera</span></div></div></section>
+<section class="sec s-tips" id="pj-tips"><div class="wrap"><h2>Secretos</h2>
 <p class="lead">Lo que separa un pan de jamón de panadería de uno casero cualquiera.</p>
 <div class="tips">
 <div class="card"><h3>Masa suave y esponjosa</h3><ul>
@@ -193,18 +174,8 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-o
 <li>Los huequitos con tenedor antes del horno, como en los panes de casa.</li>
 <li>Se sirve a temperatura ambiente, en rebanadas de dos dedos, con la hallaca, el pernil y la ensalada de gallina.</li>
 </ul></div>
-</div>
-</div></section>
-
-<style>
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-weight:700;color:var(--mut);font-size:14px}
-td.u{background:light-dark(#fbefe0,#2e2219);font-weight:700}
-.note{font-size:14px;color:var(--mut);margin-top:10px}
-</style>
-<section class="sec" id="comparacion"><div class="wrap">
-<h2>Cómo se llegó a esta receta</h2>
+</div></div></section>
+<section class="sec s-comp" id="pj-comp"><div class="wrap"><h2>Cómo se llegó a esta receta</h2>
 <p class="lead">Proporciones de cada receta calculadas sobre el peso de la harina, que es como comparan los panaderos.</p>
 <div class="scroll"><table>
 <thead><tr><th class="name">Proporción</th><th>Receta del documento (4–5 panes)</th><th>Cuaderno clásico, en filas</th><th>Con batidora y esencia</th><th>Recetas venezolanas de referencia</th><th>Receta unificada</th></tr></thead>
@@ -219,16 +190,8 @@ td.u{background:light-dark(#fbefe0,#2e2219);font-weight:700}
 <tr><td class="name">Jamón por pan</td><td>250 g</td><td>200 g</td><td>200 g</td><td>200–450 g</td><td class="u">300 g</td></tr>
 <tr><td class="name">Lo que aporta</td><td>prueba de ventana, tocineta dorada, pasas en moscatel</td><td>volcán en el mesón, bordes mojados con agua, huequitos con tenedor</td><td>reposo largo después de armar</td><td>papelón rallado y en el glaseado, fila de aceitunas enteras, 90 °C en el centro</td><td class="u">todo lo anterior, sin papelón</td></tr>
 </tbody></table></div>
-<p class="note">En la receta unificada la grasa baja de 21 % a 15 % para que la masa sea más fácil de amasar a mano y la miga quede más ligera, y la sal queda en 1,7 %, por encima de la receta con batidora, que tenía muy poca para un pan relleno de jamón.</p>
-</div></section>
-
-<style>
-.src{columns:2 300px;padding-left:20px;margin:0}.src li{margin-bottom:8px;break-inside:avoid}
-.src a{color:var(--wine2)}
-footer{margin-top:44px;padding:22px 0;background:var(--wine);color:#f2dcc4;font-size:14px}
-</style>
-<section class="sec" id="fuentes"><div class="wrap">
-<h2>Fuentes consultadas</h2>
+<p class="note">En la receta unificada la grasa baja de 21 % a 15 % para que la masa sea más fácil de amasar a mano y la miga quede más ligera, y la sal queda en 1,7 %, por encima de la receta con batidora, que tenía muy poca para un pan relleno de jamón.</p></div></section>
+<section class="sec s-src" id="pj-src"><div class="wrap"><h2>Fuentes consultadas</h2>
 <p class="lead">Además de las tres recetas de la familia, se compararon estas:</p>
 <ul class="src">
 <li><a href="https://enrilemoine.com/en/2010/12/13/pan-de-jamon-venezuelan-recipe/">Enri Lemoine, Venezuelan pan de jamón</a>: papelón en el relleno y en el glaseado, fila de aceitunas, 90 °C en el centro.</li>
@@ -240,30 +203,121 @@ footer{margin-top:44px;padding:22px 0;background:var(--wine);color:#f2dcc4;font-
 <li><a href="https://cookpad.com/mx/recetas/3711969">Cookpad, Recetas que funcionan</a> (con video en YouTube): 500 g de harina, 63 % de leche.</li>
 <li><a href="https://www.tasteofhome.com/article/pan-de-jamon/">Taste of Home</a>: secar el jamón si suelta agua, conservación en nevera y congelador.</li>
 <li><a href="https://eldiario.com/2023/12/23/receta-de-pan-de-jamon-venezolano/">El Diario, receta de Kristina Wetter</a>: bordes mojados con agua y tiras de masa decorativas.</li>
-</ul>
-</div></section>
+</ul></div></section>
 </main>
-<footer><div class="wrap">Recetario de la casa · Se conserva 3 días bien envuelto en la nevera y hasta un mes congelado ya horneado.</div></footer>
+<main id="hallacas" class="tabpanel" data-p="ha">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Hallacas</h1>
+<p class="ptitle" id="ha-ptitle"></p>
+<p class="sub">Receta unificada de la tía Teresa y la tía Lile, comparada con recetas venezolanas de referencia. Guiso de res, cerdo y gallina, masa con consomé de gallina y los adornos de siempre.</p>
+<div class="calc">
+<label for="ha-n">¿Cuántas hallacas va a hacer?</label>
+<div class="stp"><button class="menos" aria-label="Uno menos">−</button><input id="ha-n" type="number" inputmode="numeric" min="1" max="200" value="50"><button class="mas" aria-label="Uno más">+</button>
+<div class="chips"><button data-n="10">10</button><button data-n="25">25</button><button data-n="50">50</button><button data-n="75">75</button><button data-n="100">100</button></div></div>
+<div class="figs" id="ha-figs"></div>
+<p class="warn" id="ha-aviso"></p>
+<div class="pr"><button class="imprimir" id="ha-print">Imprimir receta</button><small id="ha-prnota">Imprime los ingredientes, la preparación y el cronograma con las cantidades de arriba.</small></div>
+</div>
+</div>
+<div class="art"><svg class="loaf" viewBox="0 0 650 300" role="img" aria-label="Ilustración de una hallaca abierta sobre la hoja, con masa, guiso y adornos, junto a dos hallacas amarradas">
+<ellipse cx="325" cy="282" rx="290" ry="12" fill="#2A1D17" opacity=".1"/>
+<g transform="rotate(-10 130 176)"><rect x="34.0" y="116.0" width="192.0" height="120.0" rx="8.0" fill="#4F7A3A"/><line x1="58.0" y1="116.0" x2="58.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="82.0" y1="116.0" x2="82.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="106.0" y1="116.0" x2="106.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="130.0" y1="116.0" x2="130.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="154.0" y1="116.0" x2="154.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="178.0" y1="116.0" x2="178.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="202.0" y1="116.0" x2="202.0" y2="236.0" stroke="#36592A" stroke-width="1" opacity=".55"/>
+<path d="M34.0 149.6 L226.0 144.8" stroke="#36592A" stroke-width="1.6"/><path d="M72.4 116.0 L68.56 236.0" stroke="#36592A" stroke-width="1.6"/>
+<path d="M99.28 112.8 L99.28 239.2" stroke="#EADFC6" stroke-width="2.4000000000000004"/><path d="M160.72 112.8 L160.72 239.2" stroke="#EADFC6" stroke-width="2.4000000000000004"/>
+<path d="M30.8 176.0 L229.2 176.0" stroke="#EADFC6" stroke-width="2.4000000000000004"/>
+<circle cx="99.28" cy="176.0" r="3.2" fill="#EADFC6"/><circle cx="160.72" cy="176.0" r="3.2" fill="#EADFC6"/></g><g transform="rotate(8 150 108)"><rect x="66.0" y="55.5" width="168.0" height="105.0" rx="7.0" fill="#4F7A3A"/><line x1="87.0" y1="55.5" x2="87.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="108.0" y1="55.5" x2="108.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="129.0" y1="55.5" x2="129.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="150.0" y1="55.5" x2="150.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="171.0" y1="55.5" x2="171.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="192.0" y1="55.5" x2="192.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="213.0" y1="55.5" x2="213.0" y2="160.5" stroke="#36592A" stroke-width="1" opacity=".55"/>
+<path d="M66.0 84.9 L234.0 80.7" stroke="#36592A" stroke-width="1.4"/><path d="M99.6 55.5 L96.24 160.5" stroke="#36592A" stroke-width="1.4"/>
+<path d="M123.12 52.7 L123.12 163.3" stroke="#EADFC6" stroke-width="2.0999999999999996"/><path d="M176.88 52.7 L176.88 163.3" stroke="#EADFC6" stroke-width="2.0999999999999996"/>
+<path d="M63.2 108.0 L236.8 108.0" stroke="#EADFC6" stroke-width="2.0999999999999996"/>
+<circle cx="123.12" cy="108.0" r="2.8" fill="#EADFC6"/><circle cx="176.88" cy="108.0" r="2.8" fill="#EADFC6"/></g>
+<rect x="292.0" y="58.0" width="276.0" height="184.0" rx="12.88" fill="#4F7A3A"/><line x1="322.6666666666667" y1="58.0" x2="322.6666666666667" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="353.3333333333333" y1="58.0" x2="353.3333333333333" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="384.0" y1="58.0" x2="384.0" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="414.6666666666667" y1="58.0" x2="414.6666666666667" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="445.33333333333337" y1="58.0" x2="445.33333333333337" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="476.0" y1="58.0" x2="476.0" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="506.66666666666663" y1="58.0" x2="506.66666666666663" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/><line x1="537.3333333333334" y1="58.0" x2="537.3333333333334" y2="242.0" stroke="#36592A" stroke-width="1" opacity=".55"/>
+<rect x="319.6" y="78.24000000000001" width="176.64000000000001" height="114.08" rx="11.040000000000001" fill="#5D8A45" opacity=".8"/>
+<rect x="338.0" y="92.96000000000001" width="184.0" height="114.08" rx="18.400000000000002" fill="#E8A93C"/>
+<ellipse cx="430" cy="150" rx="62.56" ry="36.800000000000004" fill="#8A4A2A"/>
+<circle cx="407.0" cy="128.84" r="3.68" fill="#6A3420"/><circle cx="452.08" cy="154.6" r="3.68" fill="#6A3420"/><circle cx="472.32" cy="153.68" r="3.68" fill="#6A3420"/><circle cx="417.12" cy="122.4" r="3.68" fill="#6A3420"/><circle cx="406.08" cy="126.08" r="3.68" fill="#6A3420"/><circle cx="433.68" cy="155.52" r="3.68" fill="#6A3420"/><circle cx="446.56" cy="152.76" r="3.68" fill="#6A3420"/><circle cx="431.84" cy="154.6" r="3.68" fill="#6A3420"/><circle cx="434.6" cy="141.72" r="3.68" fill="#6A3420"/><circle cx="409.76" cy="161.96" r="3.68" fill="#6A3420"/><circle cx="391.36" cy="159.2" r="3.68" fill="#6A3420"/><circle cx="403.32" cy="134.36" r="3.68" fill="#6A3420"/><circle cx="421.72" cy="149.08" r="3.68" fill="#6A3420"/><circle cx="440.12" cy="144.48" r="3.68" fill="#6A3420"/>
+<path d="M393.2 126.08 l16.560000000000002 44.160000000000004" stroke="#C8402A" stroke-width="5.5200000000000005" stroke-linecap="round"/><path d="M418.96 126.08 l16.560000000000002 44.160000000000004" stroke="#C8402A" stroke-width="5.5200000000000005" stroke-linecap="round"/><path d="M444.71999999999997 126.08 l16.560000000000002 44.160000000000004" stroke="#C8402A" stroke-width="5.5200000000000005" stroke-linecap="round"/><circle cx="402.4" cy="159.2" r="8.280000000000001" fill="none" stroke="#F7EEDC" stroke-width="2.7600000000000002"/><circle cx="453.92" cy="137.12" r="8.280000000000001" fill="none" stroke="#F7EEDC" stroke-width="2.7600000000000002"/><circle cx="437.36" cy="170.24" r="8.280000000000001" fill="none" stroke="#F7EEDC" stroke-width="2.7600000000000002"/><circle cx="418.96" cy="133.44" r="6.44" fill="#7F8C3C"/><circle cx="418.96" cy="133.44" r="2.576" fill="#C23B2A"/><circle cx="461.28" cy="162.88" r="6.44" fill="#7F8C3C"/><circle cx="461.28" cy="162.88" r="2.576" fill="#C23B2A"/><circle cx="395.04" cy="144.48" r="6.44" fill="#7F8C3C"/><circle cx="395.04" cy="144.48" r="2.576" fill="#C23B2A"/><ellipse cx="417.12" cy="143.56" rx="4.140000000000001" ry="2.7600000000000002" fill="#3A2117"/><ellipse cx="401.48" cy="168.4" rx="4.140000000000001" ry="2.7600000000000002" fill="#3A2117"/><ellipse cx="435.52" cy="153.68" rx="4.140000000000001" ry="2.7600000000000002" fill="#3A2117"/><ellipse cx="407.0" cy="130.68" rx="4.140000000000001" ry="2.7600000000000002" fill="#3A2117"/><ellipse cx="396.88" cy="127.0" rx="4.140000000000001" ry="2.7600000000000002" fill="#3A2117"/><circle cx="434.6" cy="156.44" r="2.3920000000000003" fill="#5E6E2A"/><circle cx="421.72" cy="171.16" r="2.3920000000000003" fill="#5E6E2A"/><circle cx="394.12" cy="137.12" r="2.3920000000000003" fill="#5E6E2A"/><circle cx="448.4" cy="155.52" r="2.3920000000000003" fill="#5E6E2A"/><circle cx="430.0" cy="139.88" r="2.3920000000000003" fill="#5E6E2A"/><circle cx="407.92" cy="172.08" r="2.3920000000000003" fill="#5E6E2A"/><path d="M411.6 177.6 l42.32 -5.5200000000000005" stroke="#E7A79B" stroke-width="6.44" stroke-linecap="round"/>
+</svg></div>
+</div></section>
+<nav class="jump" aria-label="Secciones"><div class="wrap scroll"><a href="#ha-ing">Ingredientes</a><a href="#ha-prep">Preparación</a><a href="#ha-crono">Cronograma</a><a href="#ha-tips">Secretos</a><a href="#ha-comp">Comparación</a><a href="#ha-src">Fuentes</a></div></nav>
+<section class="sec" id="ha-ing"><div class="wrap"><h2>Ingredientes</h2><p class="lead" id="ha-inglead"></p><div class="ing" id="ha-ingbox"></div></div></section>
+<section class="sec" id="ha-prep"><div class="wrap"><h2>Preparación</h2><p class="lead">Se hace en dos días: el guiso el primero y la masa, el armado y la cocción el segundo. Las cantidades cambian con el número de hallacas.</p><div id="ha-pasos"></div></div></section>
+<section class="sec" id="ha-crono"><div class="wrap"><h2>Cronograma</h2><p class="lead" id="ha-tllead"></p><div class="tl" id="ha-tl"></div><div class="tl-key"><span>trabajo suyo</span><span class="w">espera</span></div></div></section>
+<section class="sec s-tips" id="ha-tips"><div class="wrap"><h2>Secretos</h2>
+<p class="lead">Lo que separa una hallaca de concurso de una del montón.</p>
+<div class="tips">
+<div class="card"><h3>Guiso jugoso y sabroso</h3><ul>
+<li>Haga el guiso la víspera. Reposado de un día para otro gana sabor, y frío se arma mucho mejor.</li>
+<li>Corte las carnes en cuadritos parejos de 1 cm. Si unas quedan grandes y otras pequeñas, se cocinan desiguales.</li>
+<li>Cocine por turnos: primero el cerdo, que tarda más, después la res y al final la gallina ya cocida.</li>
+<li>El ají dulce es el alma del guiso. No lo reemplace por más pimentón.</li>
+<li>El guiso debe quedar jugoso pero sin caldo suelto. Si queda aguado, moja la masa y la hallaca se rompe al hervir.</li>
+<li>Espese al final con un poco de harina de maíz disuelta en consomé frío.</li>
+<li>El cilantro va en ramo amarrado para poder sacarlo entero: deja el perfume sin hojas sueltas.</li>
+</ul></div>
+<div class="card"><h3>Masa suave que no se rompe</h3><ul>
+<li>Use el consomé de la gallina tibio, nunca caliente. La masa con consomé sabe mucho más que la masa con agua.</li>
+<li>Cuele el aceite onotado: las semillas no deben llegar a la masa.</li>
+<li>Amase hasta que tenga textura de plastilina, suave y sin grietas. Si se agrieta al aplastarla, le falta consomé.</li>
+<li>Deje la masa y las pelotas tapadas con un paño húmedo: al aire hacen costra.</li>
+<li>Extienda con las manos aceitadas, a 2 o 3 mm parejos. Muy gruesa queda cruda por dentro; muy fina se rompe.</li>
+</ul></div>
+<div class="card"><h3>Hojas, armado y cocción</h3><ul>
+<li>Pase las hojas por la llama o por agua caliente: se ablandan, no se rajan al doblar y le dan un sabor ahumado a la hallaca.</li>
+<li>Quite el nervio grueso y corte con las vetas a lo largo del lado de 30 cm.</li>
+<li>No sobrecargue el relleno: con 2 cucharadas de guiso y los adornos se cierra bien.</li>
+<li>Amarre firme pero sin estrangular: la masa se hincha un poco al cocinarse.</li>
+<li>Agua hirviendo con sal y las hallacas tapadas con hojas sobrantes, para que no floten ni les entre agua.</li>
+<li>Antes de sacar la tanda, abra una de prueba: la masa debe despegarse limpia de la hoja.</li>
+<li>Se sirven con pan de jamón, ensalada de gallina y pernil.</li>
+</ul></div>
+</div></div></section>
+<section class="sec s-comp" id="ha-comp"><div class="wrap"><h2>Cómo se llegó a esta receta</h2>
+<p class="lead">Comparación de las dos recetas de la familia con recetas venezolanas de referencia, llevadas a 50 hallacas.</p>
+<div class="scroll"><table>
+<thead><tr><th class="name">Aspecto</th><th>Tía Teresa</th><th>Tía Lile</th><th>Recetas de referencia</th><th>Receta unificada</th></tr></thead>
+<tbody>
+<tr><td class="name">Harina de maíz por hallaca</td><td>50 g</td><td>2 kg en total; no indica cuántas salen</td><td>35–50 g</td><td class="u">50 g</td></tr>
+<tr><td class="name">Carnes</td><td>res y pollo</td><td>res, cerdo, pollo y gallina</td><td>res, cerdo y gallina</td><td class="u">res, cerdo y gallina</td></tr>
+<tr><td class="name">Cómo entra la carne</td><td>hervida y luego mezclada con el sofrito</td><td>cruda en cuadritos, cocinada por turnos</td><td>cocida o cruda, según la región</td><td class="u">cruda en cuadritos, por turnos</td></tr>
+<tr><td class="name">Líquido de la masa</td><td>caldo de la cocción de las carnes</td><td>consomé de gallina</td><td>caldo de gallina</td><td class="u">consomé de gallina</td></tr>
+<tr><td class="name">Dulce del guiso</td><td>ninguno</td><td>panela y vino tinto dulce</td><td>papelón y vino dulce</td><td class="u">sin panela ni papelón; vino tinto seco</td></tr>
+<tr><td class="name">Hojas</td><td>50 × 30 y 40 × 30 cm</td><td>no indica</td><td>30 × 30, 20 × 20 y una faja</td><td class="u">50 × 30 y 40 × 30 cm, soasadas</td></tr>
+<tr><td class="name">Cocción</td><td>30 minutos</td><td>no indica</td><td>de 30 minutos a 1 h 30</td><td class="u">45 a 60 minutos</td></tr>
+<tr><td class="name">Lo que aporta</td><td>papas, salsa inglesa, cebolla en rama, medidas de las hojas, los adornos</td><td>gallina en consomé y de adorno, cerdo, cilantro amarrado, carnes por turnos</td><td>guiso la víspera, hojas soasadas, espesar con harina, aceite onotado colado</td><td class="u">todo lo anterior</td></tr>
+</tbody></table></div>
+<p class="note">La cocción sube de 30 minutos a 45–60 porque la masa entra cruda y es lo que piden la mayoría de las recetas de referencia. Abra una de prueba antes de sacar la tanda.</p></div></section>
+<section class="sec s-src" id="ha-src"><div class="wrap"><h2>Fuentes consultadas</h2>
+<p class="lead">Además de las recetas de la tía Teresa y de la tía Lile, se compararon estas:</p>
+<ul class="src">
+<li><a href="https://lapatilla.com/2022/12/21/fotogaleria-hallacas-al-estilo-armando-scannone/">La Patilla, hallacas al estilo de Armando Scannone</a>: guiso el primer día, masa con manteca onotada colada.</li>
+<li><a href="https://www.aarp.org/espanol/cocina/recetas/info-04-2011/tamal-latinoamerica-receta-venezuela-hallaca.html">AARP, receta venezolana de hallaca</a>: 2,5 kg de harina para 50, hojas pasadas por la llama, guiso espesado con harina.</li>
+<li><a href="https://www.latercera.com/finde/noticia/receta-de-hallacas-el-plato-de-navidad-tipico-y-en-la-version-de-sumito-estevez/">La Tercera, hallacas de Sumito Estévez</a>: 50 hallacas con cerdo y gallina.</li>
+<li><a href="https://cantoycuento.provincial.com/wp-content/descargables/RECETAS/-Canto-y-Cuento-Descargables-RECETA-1-Hallaca.pdf">Fundación BBVA Provincial, Canto y Cuento</a>: guiso de res, cochino y gallina; masa con caldo de gallina.</li>
+<li><a href="https://grupoanimal.mx/gastronomia/hallacas-venezolanas-receta-tradicional">Grupo Animal</a>: cocción de al menos 1 hora.</li>
+<li><a href="https://www.directoalpaladar.com/recetas-de-sandwiches-y-bocadillos/hallacas-receta-tradicional-tipica-navidad-venezuela">Directo al Paladar</a>: paquete rectangular amarrado por los cuatro costados.</li>
+<li><a href="https://ve.scielo.org/pdf/avn/v34n2/0798-0752-avn-34-02-105.pdf">Anales Venezolanos de Nutrición, La hallaca, tradición y nutrición</a>: hojas soasadas y variantes regionales.</li>
+</ul></div></section>
+</main>
+
+<footer><div class="wrap">Recetario de la casa · Recetas de la familia, ajustadas y comparadas con recetas venezolanas de referencia.</div></footer>
 <script>
 {
-const RECETAS=[{id:'pan-de-jamon',nombre:'Pan de jamón'}];
-const B={harina:300,levadura:4.5,azucar:30,sal:5,huevos:50,leche:90,agua:60,mantequilla:45,harinaMesa:20,
-jamon:300,tocineta:100,aceEnteras:25,aceRodajas:45,pasas:60,ron:30,mantDerretida:10,
-lecheGlas:5,mantFinal:10,lecheAct:30};
-const UNIT={leche:'ml',agua:'ml',ron:'ml',lecheGlas:'ml',lecheAct:'ml'};
 const nf=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d,minimumFractionDigits:0});
 function fmt(v,u){u=u||'g';
  if(u==='g'){if(v>=1000)return nf(v/1000,2)+' kg';if(v<10)return nf(v,1)+' g';return nf(Math.round(v),0)+' g'}
- if(v>=1000)return nf(v/1000,2)+' l';return nf(Math.round(v),0)+' ml'}
-let n=4;
-const T=k=>fmt(B[k]*n,UNIT[k]);            // total para n panes
-const P=k=>fmt(B[k],UNIT[k]);              // por pan
-const huevosTxt=()=>fmt(B.huevos*n)+' ('+n+(n===1?' huevo mediano':' huevos medianos')+')';
-const huevoGlas=()=>{const h=Math.ceil(n/2);return h+(h===1?' huevo':' huevos')};
-const aceite=()=>n<=4?'1 cucharadita':'2 cucharaditas';
+ if(v>=1000)return nf(v/1000,2)+' l';if(v<10)return nf(v,1)+' ml';return nf(Math.round(v),0)+' ml'}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+const pl=(x,s,p)=>x+' '+(x===1?s:p);
+const cdas=ml=>{if(ml<12)return nf(Math.max(1,Math.round(ml/5)),0)+(Math.round(ml/5)<=1?' cucharadita':' cucharaditas');const c=Math.round(ml/15);return pl(c,'cucharada','cucharadas')};
 
-const ING=[
+/* ---------- PAN DE JAMÓN ---------- */
+const PJ={k:'pj',id:'pan-de-jamon',nombre:'Pan de jamón',def:4,max:30,store:'recetario.pj.panes',uno:'pan',varios:'panes',
+B:{harina:300,levadura:4.5,azucar:30,sal:5,huevos:50,leche:90,agua:60,mantequilla:45,harinaMesa:20,
+ jamon:300,tocineta:100,aceEnteras:25,aceRodajas:45,pasas:60,ron:30,mantDerretida:10,lecheGlas:5,mantFinal:10,lecheAct:30},
+U:{leche:'ml',agua:'ml',ron:'ml',lecheGlas:'ml',lecheAct:'ml'},
+ING:[
  ['La masa',[
   ['harina','Harina de trigo todo uso o panadera','de 11 a 12 % de proteína'],
   ['levadura','Levadura seca instantánea',''],
@@ -285,88 +339,180 @@ const ING=[
  ['Glaseado y acabado',[
   ['huevoGlas','Huevo','para el glaseado'],
   ['lecheGlas','Leche','para el glaseado'],
-  ['mantFinal','Mantequilla para pincelar al salir','opcional, solo si prefiere corteza suave']]]
-];
-function qty(k){
- if(k==='huevos')return huevosTxt();
- if(k==='huevoGlas')return huevoGlas();
- if(k==='aceite')return aceite();
+  ['mantFinal','Mantequilla para pincelar al salir','opcional, solo si prefiere corteza suave']]]],
+qty(k,T,n){
+ if(k==='huevos')return fmt(50*n)+' ('+pl(n,'huevo mediano','huevos medianos')+')';
+ if(k==='huevoGlas')return pl(Math.ceil(n/2),'huevo','huevos');
+ if(k==='aceite')return n<=4?'1 cucharadita':'2 cucharaditas';
  if(k==='harinaMesa')return '≈ '+T(k);
- if(k==='aceitunas')return fmt((B.aceEnteras+B.aceRodajas)*n);
- return T(k)}
-function note(k,def){
- if(k==='aceitunas')return T('aceEnteras')+' enteras y '+T('aceRodajas')+' en rodajas';
- return def}
-
-const S=()=>[
+ if(k==='aceitunas')return fmt(70*n)},
+note(k,T){if(k==='aceitunas')return T('aceEnteras')+' enteras y '+T('aceRodajas')+' en rodajas'},
+steps(T,P,n,Q){return [
  ['Antes de empezar',[
   ['Remojar las pasas','30 min o más',`Lave las pasas (<b>${T('pasas')}</b>) y póngalas en remojo con el ron o el moscatel (<b>${T('ron')}</b>) por lo menos 30 minutos. Mejor aún desde la noche anterior.`],
   ['Dorar la tocineta','10 min',`Corte la tocineta (<b>${T('tocineta')}</b>) en tiras finas y dórela a fuego medio hasta que tome color, sin que llegue a crujir. Escúrrala en papel absorbente y déjela enfriar.`],
   ['Preparar las aceitunas','5 min',`Separe <b>${T('aceEnteras')}</b> de aceitunas enteras para la fila central y corte el resto (<b>${T('aceRodajas')}</b>) en rodajas. Séquelas bien con papel absorbente.`],
-  ['Templar huevos y mantequilla','',`Saque de la nevera los huevos (<b>${huevosTxt()}</b>) y la mantequilla de la masa (<b>${T('mantequilla')}</b>) una hora antes, para que estén a temperatura ambiente.`]]],
+  ['Templar huevos y mantequilla','',`Saque de la nevera los huevos (<b>${Q('huevos')}</b>) y la mantequilla de la masa (<b>${T('mantequilla')}</b>) una hora antes, para que estén a temperatura ambiente.`]]],
  ['La masa',[
   ['Activar la levadura','10 min',`Entibie por separado la leche (<b>${T('leche')}</b>) y el agua (<b>${T('agua')}</b>) a 28–30 °C. En un vaso, mezcle <b>${T('lecheAct')}</b> de esa leche con 1 cucharadita (5 g) del azúcar y la levadura (<b>${T('levadura')}</b>). Déjela 10 minutos, hasta que haga espuma.`],
-  ['Mezclar los secos','',`En un bol grande o en la amasadora, mezcle la harina (<b>${T('harina')}</b>), el resto del azúcar (<b>${fmt(B.azucar*n-5)}</b>) y la sal (<b>${T('sal')}</b>).`],
-  ['Agregar los líquidos','5 min',`Abra un hueco en el centro y vierta los huevos batidos, la levadura activada, el resto de la leche (<b>${fmt((B.leche-B.lecheAct)*n,'ml')}</b>) y el agua tibia (<b>${T('agua')}</b>). Mezcle de 4 a 5 minutos, hasta que no quede harina seca. Si la masa se siente dura, agregue agua de a cucharada; si pega, no le ponga harina.`],
+  ['Mezclar los secos','',`En un bol grande o en la amasadora, mezcle la harina (<b>${T('harina')}</b>), el resto del azúcar (<b>${fmt(30*n-5)}</b>) y la sal (<b>${T('sal')}</b>).`],
+  ['Agregar los líquidos','5 min',`Abra un hueco en el centro y vierta los huevos batidos, la levadura activada, el resto de la leche (<b>${fmt(60*n,'ml')}</b>) y el agua tibia (<b>${T('agua')}</b>). Mezcle de 4 a 5 minutos, hasta que no quede harina seca. Si la masa se siente dura, agregue agua de a cucharada; si pega, no le ponga harina.`],
   ['Amasar sin grasa','5–10 min','Con amasadora, 5 minutos a velocidad media. A mano, 10 minutos sobre la mesa limpia: estirar, plegar y girar.'],
   ['Incorporar la mantequilla','10–20 min',`Agregue la mantequilla blanda (<b>${T('mantequilla')}</b>) en 3 o 4 tandas, esperando que cada una se absorba antes de la siguiente. Siga amasando hasta que la masa esté lisa, elástica, brillante y sin pegarse: de 8 a 10 minutos con amasadora, de 15 a 20 minutos a mano.`],
   ['Prueba de ventana','','Estire un trocito de masa con los dedos. Si forma una película tan fina que deja pasar la luz sin romperse, está lista. Si se rompe, amase de 3 a 5 minutos más y repita.'],
-  ['Primera fermentación','60–90 min',`Engrase un bol con el aceite (<b>${aceite()}</b>), ponga la masa en forma de bola, tápela y déjela en un lugar tibio, entre 26 y 28 °C, hasta que doble su tamaño. Si prefiere, déjela en la nevera de 8 a 12 horas y sáquela una hora antes de seguir.`]]],
+  ['Primera fermentación','60–90 min',`Engrase un bol con el aceite (<b>${Q('aceite')}</b>), ponga la masa en forma de bola, tápela y déjela en un lugar tibio, entre 26 y 28 °C, hasta que doble su tamaño. Si prefiere, déjela en la nevera de 8 a 12 horas y sáquela una hora antes de seguir.`]]],
  ['El armado',[
   ['Dividir y bolear','15 min',`Desgasifique la masa presionándola con suavidad. Divídala en <b>${n}</b> ${n===1?'porción':'porciones iguales'} de unos <b>585 g</b>, boléelas y déjelas tapadas 15 minutos.`],
   ['Estirar','',`Sobre la mesa apenas enharinada (en total, unos <b>${T('harinaMesa')}</b> de harina), estire cada porción en un rectángulo de 35 × 45 cm y de 4 a 5 mm de grosor, con el lado largo hacia usted.`],
   ['Pincelar con mantequilla','',`Pincele la masa con mantequilla derretida (<b>${P('mantDerretida')}</b> por pan). Deje sin cubrir una franja de 3 cm en el borde de enfrente.`],
   ['Fila de aceitunas','',`Ponga una fila de aceitunas enteras (<b>${P('aceEnteras')}</b> por pan) a lo largo del borde más cercano a usted y cúbrala con una vuelta de masa.`],
   ['Rellenar','',`Cubra el resto con el jamón (<b>${P('jamon')}</b> por pan), con las lonjas montadas una sobre otra para que no queden huecos. Reparta encima la tocineta (<b>${P('tocineta')}</b>), las aceitunas en rodajas (<b>${P('aceRodajas')}</b>) y las pasas bien escurridas (<b>${P('pasas')}</b>).`],
-  ['Enrollar y sellar','',`Enrolle firme pero sin apretar, hacia la franja libre. Moje esa franja con un poco de agua, selle la unión y doble los extremos hacia abajo.`],
-  ['A la bandeja','',`Pase cada pan a una bandeja con papel de hornear, con la unión hacia abajo y dos panes por bandeja. Hágale de 6 a 8 huequitos con un tenedor por encima, hasta el relleno.`],
+  ['Enrollar y sellar','','Enrolle firme pero sin apretar, hacia la franja libre. Moje esa franja con un poco de agua, selle la unión y doble los extremos hacia abajo.'],
+  ['A la bandeja','','Pase cada pan a una bandeja con papel de hornear, con la unión hacia abajo y dos panes por bandeja. Hágale de 6 a 8 huequitos con un tenedor por encima, hasta el relleno.'],
   ['Reposo final','35–45 min','Tape los panes sin apretar y déjelos reposar. Están listos cuando, al hundir un dedo, la marca vuelve despacio.']]],
  ['El horno',[
   ['Precalentar','20 min','Encienda el horno a 180 °C veinte minutos antes de hornear, con la rejilla en el medio. Puede hacerlo durante el reposo final.'],
-  ['Glasear','',`Bata el huevo del glaseado (<b>${huevoGlas()}</b>) con la leche (<b>${T('lecheGlas')}</b>). Pincele los panes por encima y por los lados, sin que chorree. Guarde el resto del glaseado.`],
+  ['Glasear','',`Bata el huevo del glaseado (<b>${Q('huevoGlas')}</b>) con la leche (<b>${T('lecheGlas')}</b>). Pincele los panes por encima y por los lados, sin que chorree. Guarde el resto del glaseado.`],
   ['Hornear','30–40 min','Hornee girando la bandeja a la mitad del tiempo. Si a los 20 minutos ya está muy dorado, cúbralo con papel aluminio. A la mitad del horneado, pincélelo otra vez con el glaseado que guardó: la segunda capa da una corteza más brillante y firme.'],
   ['Comprobar','','Está listo cuando la base suena hueca al golpearla o cuando un termómetro marca 90 °C en el centro.'],
-  ['Enfriar','45 min o más',`Páselo enseguida a una rejilla y déjelo enfriar sin tapar por lo menos 45 minutos antes de cortar. Si prefiere la corteza suave, pincélelo al salir con mantequilla (<b>${T('mantFinal')}</b>); para corteza crujiente, no.`]]]
-];
+  ['Enfriar','45 min o más',`Páselo enseguida a una rejilla y déjelo enfriar sin tapar por lo menos 45 minutos antes de cortar. Si prefiere la corteza suave, pincélelo al salir con mantequilla (<b>${T('mantFinal')}</b>); para corteza crujiente, no. Se conserva 3 días bien envuelto en la nevera y hasta un mes congelado.`]]]]},
+figs(T,n){return [[T('harina'),'harina en total'],['≈ 585 g','masa por pan'],['≈ 1,1 kg','cada pan crudo, aprox.'],[Math.ceil(n/2),'bandejas de horno']]},
+warn(n){const w=[];if(300*n>1500)w.push('Con más de 1,5 kg de harina la mayoría de las amasadoras de casa se fuerzan: haga la masa en tandas de 2 o 3 panes.');if(n>2)w.push('Un horno de casa hornea bien 2 panes a la vez. Arme la segunda tanda unos 30 minutos después de la primera para que no se pase de reposo.');return w.join(' ')},
+tl(n){const t=Math.ceil(n/2);return [['',[['Preparar el relleno',15,0],['Activar la levadura',10,1],['Mezclar y amasar',30,0],['Primera fermentación',75,1],['Dividir y reposar',15,1],['Armar los panes',8*n,0],['Reposo final',40,1],['Horno ('+pl(t,'tanda','tandas')+')',35*t,1],['Enfriar',45,1]]]]},
+tlnote:'sin contar el remojo de las pasas, que se hace antes. El amasado es con amasadora; a mano sume unos 15 minutos.'};
 
+/* ---------- HALLACAS ---------- */
+const HA={k:'ha',id:'hallacas',nombre:'Hallacas',def:50,max:200,store:'recetario.ha.n',uno:'hallaca',varios:'hallacas',
+B:{aceite:20,onoto:1.5,gallina:40,aguaConsome:120,res:30,cerdo:30,papas:5,cebolla:20,pimenton:10,aji:5,ajoporro:6,cebollin:3,ajo:2,
+ vino:10,salsa:0.6,aceitG:3,alcapG:2.5,harinaGuiso:0.5,caldoGuiso:20,aceiteSofrito:4,
+ harina:50,sal:1,aceiteMasa:10,caldoMasa:65,
+ cebR:5,pimJ:5,toc:5,aceitA:5,alcapA:5,pasas:5,hojas:100,aceiteHojas:5},
+U:{aceite:'ml',aguaConsome:'ml',vino:'ml',salsa:'ml',caldoGuiso:'ml',aceiteSofrito:'ml',aceiteMasa:'ml',caldoMasa:'ml',aceiteHojas:'ml'},
+ING:[
+ ['Aceite onotado',[
+  ['aceite','Aceite vegetal','se reparte en el sofrito, la masa y las hojas'],
+  ['onoto','Semillas de onoto (achiote)','']]],
+ ['Consomé de gallina',[
+  ['gallina','Gallina o pollo grande, con hueso','la pechuga va de adorno; el resto, al guiso'],
+  ['aguaConsome','Agua',''],
+  ['zanahoria','Zanahorias',''],
+  ['celery','Celery','en ramas'],
+  ['cebollaC','Cebolla perla para el consomé','']]],
+ ['El guiso',[
+  ['res','Carne de res','paleta o pulpa, en cuadritos de 1 cm'],
+  ['cerdo','Carne de cerdo','pernil, en cuadritos de 1 cm'],
+  ['papas','Papas blancas',''],
+  ['cebolla','Cebolla perla',''],
+  ['pimenton','Pimentón rojo',''],
+  ['aji','Ají dulce','de colores'],
+  ['ajoporro','Ajoporro','solo la parte blanca'],
+  ['cebollin','Cebollín y cebolla en rama','finitos'],
+  ['ajo','Ajo','en dientes'],
+  ['vino','Vino tinto seco','sin azúcar añadida'],
+  ['salsa','Salsa inglesa',''],
+  ['aceitG','Aceitunas rellenas','para el guiso'],
+  ['alcapG','Alcaparras','para el guiso'],
+  ['cilantro','Cilantro','en ramo amarrado'],
+  ['harinaGuiso','Harina de maíz','para espesar'],
+  ['condimentos','Sal, comino y pimienta','al gusto']]],
+ ['La masa',[
+  ['harina','Harina de maíz precocida','amarilla o blanca'],
+  ['sal','Sal',''],
+  ['caldoMasa','Consomé de gallina, tibio','sale del consomé del día 1'],
+  ['aceiteMasa','Aceite onotado','del aceite que preparó']]],
+ ['Adornos',[
+  ['cebR','Cebolla perla en ruedas',''],
+  ['pimJ','Pimentón rojo en julianas',''],
+  ['toc','Tocineta en trozos largos',''],
+  ['aceitA','Aceitunas rellenas',''],
+  ['alcapA','Alcaparras',''],
+  ['pasas','Uvas pasas pequeñas','opcionales'],
+  ['galA','Pechuga de gallina desmechada','sale del consomé']]],
+ ['Para envolver',[
+  ['hojas','Hojas de plátano',''],
+  ['aceiteHojas','Aceite onotado','para untar las hojas'],
+  ['hilo','Hilo de amarrar (pabilo)','unos 1,5 m por hallaca']]]],
+qty(k,T,n){
+ const u=(x,s,p)=>pl(Math.max(1,Math.round(x)),s,p);
+ if(k==='zanahoria')return u(n*2/50,'zanahoria','zanahorias');
+ if(k==='celery')return u(n*2/50,'rama','ramas');
+ if(k==='cebollaC')return u(n/50,'cebolla','cebollas');
+ if(k==='cilantro')return u(n/50,'ramo','ramos');
+ if(k==='hilo')return u(Math.ceil(n/50),'rollo','rollos');
+ if(k==='ajo')return T('ajo')+' ('+u(n*2/50,'cabeza','cabezas')+')';
+ if(k==='salsa')return cdas(0.6*n);
+ if(k==='condimentos')return 'al gusto';
+ if(k==='galA')return 'la pechuga';
+ if(k==='gallina')return '≈ '+T('gallina')},
+note(){},
+steps(T,P,n,Q){return [
+ ['Día 1 · El guiso',[
+  ['Aceite onotado','10 min',`Caliente el aceite (<b>${T('aceite')}</b>) con las semillas de onoto (<b>${T('onoto')}</b>) a fuego bajo, de 5 a 8 minutos, sin que llegue a humear, hasta que tome un rojo intenso. Cuélelo y guárdelo: se usa en el sofrito, en la masa y para untar las hojas.`],
+  ['Consomé de gallina','1 h 30',`Ponga la gallina o el pollo (<b>${Q('gallina')}</b>) en una olla con el agua (<b>${T('aguaConsome')}</b>), las zanahorias (<b>${Q('zanahoria')}</b>), el celery (<b>${Q('celery')}</b>), la cebolla del consomé (<b>${Q('cebollaC')}</b>) y sal. Cocine a fuego medio hasta que la carne esté blanda. Saque la gallina, cuele el consomé y guárdelo: es el líquido del guiso y de la masa.`],
+  ['Desmechar la gallina','15 min','Quite la piel y los huesos y desmeche la carne. Separe la pechuga para el adorno; el resto va al guiso.'],
+  ['Picar las carnes y las papas','30 min',`Pique en cuadritos de 1 cm, crudas, la carne de res (<b>${T('res')}</b>) y la de cerdo (<b>${T('cerdo')}</b>). Cocine las papas (<b>${T('papas')}</b>) 15 minutos en agua con sal y córtelas también en cuadritos.`],
+  ['Sofrito','10 min',`Pique muy fino la cebolla (<b>${T('cebolla')}</b>), el pimentón (<b>${T('pimenton')}</b>), el ají dulce (<b>${T('aji')}</b>), el ajoporro (<b>${T('ajoporro')}</b>), el cebollín y la cebolla en rama (<b>${T('cebollin')}</b>) y el ajo (<b>${Q('ajo')}</b>). Sofríalo en <b>${T('aceiteSofrito')}</b> del aceite onotado, con sal, comino y pimienta, de 8 a 10 minutos, hasta que esté blando.`],
+  ['Cocinar las carnes por turnos','1 h',`Agregue primero el cerdo y cocine 15 minutos; luego la res. Añada <b>${T('caldoGuiso')}</b> del consomé, tape y cocine a fuego bajo unos 45 minutos, hasta que las dos carnes estén blandas. Incorpore la gallina desmechada que separó para el guiso.`],
+  ['Sazonar','30 min',`Agregue el vino tinto (<b>${T('vino')}</b>), la salsa inglesa (<b>${Q('salsa')}</b>), las aceitunas (<b>${T('aceitG')}</b>), las alcaparras (<b>${T('alcapG')}</b>), las papas y el ramo de cilantro amarrado (<b>${Q('cilantro')}</b>). Cocine destapado 30 minutos, revolviendo de vez en cuando.`],
+  ['Espesar','5 min',`Disuelva la harina de maíz del guiso (<b>${T('harinaGuiso')}</b>) en un poco de consomé frío y agréguela. Cocine 5 minutos más: el guiso debe quedar jugoso pero sin caldo suelto. Saque el cilantro y rectifique la sal, el comino y la pimienta.`],
+  ['Reposar','toda la noche','Deje enfriar el guiso y guárdelo tapado en la nevera hasta el día siguiente. Frío se arma mejor y no rompe la masa.']]],
+ ['Día 2 · Masa, armado y cocción',[
+  ['Las hojas','30 min',`Limpie las hojas (<b>${T('hojas')}</b>) con un paño húmedo y páselas rápido por la llama o por agua caliente para que se ablanden. Quite el nervio grueso y córtelas en dos medidas: <b>${n}</b> de 50 × 30 cm y <b>${n}</b> de 40 × 30 cm, con las vetas a lo largo del lado de 30 cm.`],
+  ['Los adornos','20 min',`Prepare en recipientes separados la cebolla en ruedas (<b>${T('cebR')}</b>), el pimentón en julianas (<b>${T('pimJ')}</b>), la tocineta en trozos largos (<b>${T('toc')}</b>), las aceitunas (<b>${T('aceitA')}</b>), las alcaparras (<b>${T('alcapA')}</b>), las pasas (<b>${T('pasas')}</b>) y la pechuga de gallina desmechada.`],
+  ['La masa','15 min',`Mezcle la harina de maíz (<b>${T('harina')}</b>) con la sal (<b>${T('sal')}</b>) y el aceite onotado de la masa (<b>${T('aceiteMasa')}</b>). Agregue el consomé tibio (<b>${T('caldoMasa')}</b>) poco a poco y amase hasta que quede suave, de color parejo y sin pegarse a las manos. Si se agrieta, un poco más de consomé. Tápela 10 minutos.`],
+  ['Las pelotas','',`Divida la masa en <b>${n}</b> ${n===1?'pelota':'pelotas'} de unos 125 g y manténgalas tapadas con un paño húmedo.`],
+  ['Extender','',`Ponga una hoja grande y encima una pequeña. Úntela con aceite onotado (en total, <b>${T('aceiteHojas')}</b> para todas las hojas). Coloque una pelota en el centro y extiéndala con las manos aceitadas hasta un rectángulo de unos 25 × 20 cm y de 2 a 3 mm de grosor.`],
+  ['Rellenar','',`Ponga en el centro 2 cucharadas colmadas de guiso, unos 80 g, y encima los adornos: una rueda de cebolla, 2 julianas de pimentón, un trozo de tocineta, una aceituna, 6 u 8 alcaparras, unas 10 pasas y un poco de gallina.`],
+  ['Cerrar y amarrar','',`Doble la hoja pequeña por el lado largo para que los bordes de la masa se junten y cubran el relleno. Doble los costados, envuelva con la hoja grande en forma de paquete rectangular y amárrelo con hilo (en total, <b>${Q('hilo')}</b>): dos vueltas a lo largo y tres a lo ancho.`],
+  ['Cocinar','45–60 min','Hierva agua con sal en una olla grande, meta las hallacas acostadas, cúbralas con hojas sobrantes y cocine de 45 minutos a 1 hora desde que el agua vuelva a hervir. Cocine en tandas según el tamaño de la olla.'],
+  ['Comprobar y enfriar','','Saque una y ábrala: la masa debe estar firme y despegarse limpia de la hoja. Escurra las hallacas paradas y déjelas enfriar.'],
+  ['Conservar','','En la nevera duran una semana; congeladas, hasta tres meses. Se recalientan 20 minutos en agua hirviendo, o 30 si estaban congeladas.']]]]},
+figs(T,n){return [[T('harina'),'harina de maíz'],['≈ 125 g','masa por hallaca'],[fmt(n*100),'carnes con hueso'],[T('hojas'),'hojas de plátano']]},
+warn(n){const w=[];if(n>60)w.push('Para más de 60 hallacas, haga el guiso en dos ollas: en una sola las carnes se cocinan desparejas.');if(n>30)w.push('El armado rinde mucho más entre dos o tres personas: una extiende, otra rellena y otra amarra.');return w.join(' ')},
+tl(n){const t=Math.ceil(n/15);return [['Día 1',[['Aceite onotado',10,0],['Consomé de gallina',90,1],['Desmechar y picar',45,0],['Sofrito',10,0],['Carnes por turnos',60,1],['Sazonar y espesar',35,1]]],['Día 2',[['Hojas y adornos',50,0],['Masa y pelotas',20,0],['Armar ('+n+')',3*n,0],['Cocción (unas '+pl(t,'tanda','tandas')+' de 15)',60*t,1],['Enfriar',30,1]]]]},
+tlnote:'trabajando una sola persona. El guiso reposa en la nevera de un día para otro.'};
+
+const RECETAS=[PJ,HA];
 const $=i=>document.getElementById(i);
-function render(){
- $('f-harina').textContent=T('harina');
- $('f-masa').textContent='≈ 585 g';
- $('f-pan').textContent='≈ 1,1 kg';
- const band=Math.ceil(n/2);$('f-band').textContent=band;
- let w=[];
- if(B.harina*n>1500)w.push('Con más de 1,5 kg de harina la mayoría de las amasadoras de casa se fuerzan: haga la masa en tandas de 2 o 3 panes.');
- if(n>2)w.push('Un horno de casa hornea bien 2 panes a la vez. Arme la segunda tanda unos 30 minutos después de la primera para que no se pase de reposo.');
- $('aviso').textContent=w.join(' ');
- $('pr-n').textContent=n;$('imprimir').firstChild.textContent=n===1?'Imprimir receta para ':'Imprimir receta para ';$('imprimir').lastChild.textContent=n===1?' pan':' panes';$('ptitle').textContent='Receta para '+n+(n===1?' pan':' panes')+' · '+T('harina')+' de harina';
- $('ing-lead').textContent='Cantidades para '+n+(n===1?' pan':' panes')+'. Marque cada ingrediente a medida que lo tenga listo.';
- $('ing').innerHTML=ING.map(([g,items],gi)=>`<div class="card"><h3>${g}</h3>${items.map(([k,nm,nt])=>{const id='i-'+k;const t=note(k,nt);return `<label class="row" for="${id}"><input type="checkbox" id="${id}"><span class="n">${esc(nm)}${t?`<small>${esc(t)}</small>`:''}</span><span class="q">${esc(qty(k))}</span></label>`}).join('')}</div>`).join('');
+function render(r){
+ const n=r.n,T=k=>fmt(r.B[k]*n,r.U[k]),P=k=>fmt(r.B[k],r.U[k]),Q=k=>{const q=r.qty(k,T,n);return q===undefined?T(k):q};
+ const nombre=pl(n,r.uno,r.varios);
+ $(r.k+'-figs').innerHTML=r.figs(T,n).map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $(r.k+'-aviso').textContent=r.warn(n);
+ $(r.k+'-print').textContent='Imprimir receta para '+nombre;
+ $(r.k+'-ptitle').textContent='Receta para '+nombre;
+ $(r.k+'-inglead').textContent='Cantidades para '+nombre+'. Marque cada ingrediente a medida que lo tenga listo.';
+ $(r.k+'-ingbox').innerHTML=r.ING.map(([g,items])=>`<div class="card"><h3>${g}</h3>${items.map(([k,nm,nt])=>{const id=r.k+'-i-'+k,t=r.note(k,T)||nt;return `<label class="row" for="${id}"><input type="checkbox" id="${id}"><span class="n">${esc(nm)}${t?`<small>${esc(t)}</small>`:''}</span><span class="q">${esc(Q(k))}</span></label>`}).join('')}</div>`).join('');
  let c=0;
- $('pasos').innerHTML=S().map(([f,steps])=>`<h3 class="phase">${f}</h3><ol class="steps">${steps.map(([t,ti,tx])=>{c++;return `<li><span class="num">${c}</span><div><h3>${t}${ti?`<span class="t">${ti}</span>`:''}</h3><p>${tx}</p></div><label><input type="checkbox" id="p-${c}"> Hecho</label></li>`}).join('')}</ol>`).join('');
- const tandas=Math.ceil(n/2);
- const TL=[['Preparar el relleno',15,0],['Activar la levadura',10,1],['Mezclar y amasar',30,0],['Primera fermentación',75,1],['Dividir y reposar',15,1],['Armar los panes',8*n,0],['Reposo final',40,1],['Horno ('+tandas+(tandas===1?' tanda)':' tandas)'),35*tandas,1],['Enfriar',45,1]];
- const tot=TL.reduce((a,r)=>a+r[1],0),mx=Math.max(...TL.map(r=>r[1]));
- const hm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
- $('tl-lead').textContent='Para '+n+(n===1?' pan':' panes')+' son unas '+hm(tot)+' de principio a fin, sin contar el remojo de las pasas, que se hace antes. El tiempo de amasado es con amasadora; a mano sume unos 15 minutos.';
- $('tl').innerHTML=TL.map(([a,m,wt])=>`<div class="${wt?'w':''}"><span>${a}</span><i style="width:${Math.max(4,m/mx*100)}%"></i><em>${hm(m)}</em></div>`).join('');
+ $(r.k+'-pasos').innerHTML=r.steps(T,P,n,Q).map(([f,st])=>`<h3 class="phase">${f}</h3><ol class="steps">${st.map(([t,ti,tx])=>{c++;return `<li><span class="num">${c}</span><div><h3>${t}${ti?`<span class="t">${ti}</span>`:''}</h3><p>${tx}</p></div><label><input type="checkbox" id="${r.k}-p-${c}"> Hecho</label></li>`}).join('')}</ol>`).join('');
+ const days=r.tl(n),all=days.flatMap(d=>d[1]),mx=Math.max(...all.map(x=>x[1])),tot=all.reduce((a,x)=>a+x[1],0);
+ $(r.k+'-tllead').textContent='Para '+nombre+' son unas '+hm(tot)+' de trabajo y espera, '+r.tlnote;
+ $(r.k+'-tl').innerHTML=days.map(([d,rows])=>(d?`<h4>${d}</h4>`:'')+rows.map(([a,m,w])=>`<div class="${w?'w':''}"><span>${esc(a)}</span><i style="width:${Math.max(4,m/mx*100)}%"></i><em>${hm(m)}</em></div>`).join('')).join('');
 }
-function set(v){v=Math.max(1,Math.min(30,parseInt(v,10)||1));n=v;$('panes').value=v;try{localStorage.setItem('recetario.pj.panes',v)}catch(e){}render()}
-try{const s=localStorage.getItem('recetario.pj.panes');if(s)n=parseInt(s,10)||4}catch(e){}
-$('panes').value=n;
-$('panes').addEventListener('input',e=>{if(e.target.value!=='')set(e.target.value)});
-$('panes').addEventListener('change',e=>set(e.target.value));
-$('menos').addEventListener('click',()=>set(n-1));
-$('mas').addEventListener('click',()=>set(n+1));
-document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.n)));
-$('imprimir').addEventListener('click',()=>{const t0=Date.now();let ok=true;try{window.print()}catch(e){ok=false}if(!ok||Date.now()-t0<400)$('pr-nota').textContent='Esta vista dentro de Claude no deja abrir el cuadro de impresión. Desde la versión publicada en GitHub sí funciona.'});
+RECETAS.forEach(r=>{
+ r.n=r.def;try{const s=localStorage.getItem(r.store);if(s)r.n=Math.max(1,Math.min(r.max,parseInt(s,10)||r.def))}catch(e){}
+ const inp=$(r.k+'-n');inp.value=r.n;
+ const set=v=>{v=Math.max(1,Math.min(r.max,parseInt(v,10)||1));r.n=v;inp.value=v;try{localStorage.setItem(r.store,v)}catch(e){}render(r)};
+ inp.addEventListener('input',e=>{if(e.target.value!=='')set(e.target.value)});
+ inp.addEventListener('change',e=>set(e.target.value));
+ const pn=$(r.id);
+ pn.querySelector('.menos').addEventListener('click',()=>set(r.n-1));
+ pn.querySelector('.mas').addEventListener('click',()=>set(r.n+1));
+ pn.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.n)));
+ $(r.k+'-print').addEventListener('click',()=>{const t0=Date.now();let ok=true;try{window.print()}catch(e){ok=false}if(!ok||Date.now()-t0<400)$(r.k+'-prnota').textContent='Esta vista dentro de Claude no deja abrir el cuadro de impresión. Desde la versión en GitHub sí funciona.'});
+ render(r);
+});
 $('tabs').innerHTML=RECETAS.map(r=>`<button role="tab" data-id="${r.id}">${r.nombre}</button>`).join('');
-function show(){const id=(location.hash.slice(1)&&RECETAS.some(r=>r.id===location.hash.slice(1)))?location.hash.slice(1):RECETAS[0].id;
- document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.id!==id);
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.id);show()}});
+let cur=RECETAS[0].id;
+function show(){const h=location.hash.slice(1),el=h&&document.getElementById(h),pn=el&&(el.classList.contains('tabpanel')?el:el.closest('.tabpanel'));
+ if(pn)cur=pn.id;
+ document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.id!==cur);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===cur));
+ if(el&&el!==pn)el.scrollIntoView()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.id);show();scrollTo(0,0)}});
 addEventListener('hashchange',show);
-render();show();
+show();
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
