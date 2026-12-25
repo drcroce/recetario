@@ -315,8 +315,8 @@ const cdas=ml=>{if(ml<12)return nf(Math.max(1,Math.round(ml/5)),0)+(Math.round(m
 /* ---------- PAN DE JAMÓN ---------- */
 const PJ={k:'pj',id:'pan-de-jamon',nombre:'Pan de jamón',def:4,max:30,store:'recetario.pj.panes',uno:'pan',varios:'panes',
 B:{harina:300,levadura:4.5,azucar:30,sal:5,huevos:50,leche:90,agua:60,mantequilla:45,harinaMesa:20,
- jamon:300,tocineta:100,aceEnteras:25,aceRodajas:45,pasas:60,ron:30,mantDerretida:10,lecheGlas:5,mantFinal:10,lecheAct:30},
-U:{leche:'ml',agua:'ml',ron:'ml',lecheGlas:'ml',lecheAct:'ml'},
+ jamon:300,tocineta:100,aceEnteras:25,aceRodajas:45,pasas:60,ron:30,mantDerretida:10,lecheGlas:5,mantFinal:10,lecheAct:30,lecheMasa:60},
+U:{leche:'ml',agua:'ml',ron:'ml',lecheGlas:'ml',lecheAct:'ml',lecheMasa:'ml'},
 ING:[
  ['La masa',[
   ['harina','Harina de trigo todo uso o panadera','de 11 a 12 % de proteína'],
@@ -346,7 +346,7 @@ qty(k,T,n){
  if(k==='aceite')return n<=4?'1 cucharadita':'2 cucharaditas';
  if(k==='harinaMesa')return '≈ '+T(k);
  if(k==='aceitunas')return fmt(70*n)},
-note(k,T){if(k==='aceitunas')return T('aceEnteras')+' enteras y '+T('aceRodajas')+' en rodajas'},
+note(k,T){if(k==='aceitunas')return T('aceEnteras')+' enteras y '+T('aceRodajas')+' en rodajas';if(k==='leche')return 'tibia: '+T('lecheAct')+' para activar la levadura y '+T('lecheMasa')+' para la masa'},
 steps(T,P,n,Q){return [
  ['Antes de empezar',[
   ['Remojar las pasas','30 min o más',`Lave las pasas (<b>${T('pasas')}</b>) y póngalas en remojo con el ron o el moscatel (<b>${T('ron')}</b>) por lo menos 30 minutos. Mejor aún desde la noche anterior.`],
@@ -354,9 +354,9 @@ steps(T,P,n,Q){return [
   ['Preparar las aceitunas','5 min',`Separe <b>${T('aceEnteras')}</b> de aceitunas enteras para la fila central y corte el resto (<b>${T('aceRodajas')}</b>) en rodajas. Séquelas bien con papel absorbente.`],
   ['Templar huevos y mantequilla','',`Saque de la nevera los huevos (<b>${Q('huevos')}</b>) y la mantequilla de la masa (<b>${T('mantequilla')}</b>) una hora antes, para que estén a temperatura ambiente.`]]],
  ['La masa',[
-  ['Activar la levadura','10 min',`Entibie por separado la leche (<b>${T('leche')}</b>) y el agua (<b>${T('agua')}</b>) a 28–30 °C: al dorso de la mano se sienten apenas tibias. En un vaso, mezcle <b>${T('lecheAct')}</b> de esa leche con 1 cucharadita (5 g) del azúcar y la levadura (<b>${T('levadura')}</b>). Déjela 10 minutos, hasta que haga espuma. El agua tibia y el resto de la leche se reservan para el paso 7.`],
+  ['Activar la levadura','10 min',`Entibie toda la leche (<b>${T('leche')}</b>) y, aparte, el agua (<b>${T('agua')}</b>), a 28–30 °C: al dorso de la mano se sienten apenas tibias. Separe <b>${T('lecheAct')}</b> de esa leche en un vaso y mézclela con 1 cucharadita (5 g) del azúcar y la levadura (<b>${T('levadura')}</b>). Déjela 10 minutos, hasta que haga espuma. Guarde los otros <b>${fmt(60*n,'ml')}</b> de leche y toda el agua para el paso 7.`],
   ['Mezclar los secos','',`En un bol grande o en la amasadora, mezcle la harina (<b>${T('harina')}</b>), el resto del azúcar (<b>${fmt(30*n-5)}</b>) y la sal (<b>${T('sal')}</b>).`],
-  ['Agregar los líquidos','5 min',`Abra un hueco en el centro y vierta los huevos batidos, la levadura activada, el resto de la leche tibia (<b>${fmt(60*n,'ml')}</b>) y toda el agua tibia que reservó (<b>${T('agua')}</b>). Mezcle de 4 a 5 minutos, hasta que no quede harina seca. Si la masa se siente dura, agregue agua de a cucharada; si pega, no le ponga harina.`],
+  ['Agregar los líquidos','5 min',`Abra un hueco en el centro y vierta los huevos batidos, la levadura activada, los <b>${fmt(60*n,'ml')}</b> de leche tibia que guardó y los <b>${T('agua')}</b> de agua tibia. Mezcle de 4 a 5 minutos, hasta que no quede harina seca. Si la masa se siente dura, agregue agua de a cucharada; si pega, no le ponga harina.`],
   ['Amasar sin grasa','5–10 min','Con amasadora, 5 minutos a velocidad media. A mano, 10 minutos sobre la mesa limpia: estirar, plegar y girar.'],
   ['Incorporar la mantequilla','10–20 min',`Agregue la mantequilla blanda (<b>${T('mantequilla')}</b>) en 3 o 4 tandas, esperando que cada una se absorba antes de la siguiente. Siga amasando hasta que la masa esté lisa, elástica, brillante y sin pegarse: de 8 a 10 minutos con amasadora, de 15 a 20 minutos a mano.`],
   ['Prueba de ventana','','Estire un trocito de masa con los dedos. Si forma una película tan fina que deja pasar la luz sin romperse, está lista. Si se rompe, amase de 3 a 5 minutos más y repita.'],
